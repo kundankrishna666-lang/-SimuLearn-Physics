@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08111f">
+<title>Physics Interactive Lab | Class XI</title>
+<style>
+:root{--bg:#07111f;--panel:#0e1b2d;--panel2:#12243a;--line:#223954;--text:#edf5ff;--muted:#9db0c8;--cyan:#55d6ff;--blue:#6c8cff;--green:#61e6b1;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#123052 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.55}
+button,input{font:inherit}.wrap{width:min(1160px,92%);margin:auto}.topbar{position:sticky;top:0;z-index:10;background:#07111feF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.3px}.atom{width:40px;height:40px;border:1px solid #3d7898;border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-size:23px;background:#102a40}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.7px;font-weight:700}.navlinks{display:flex;gap:18px}.navlinks a{color:var(--muted);text-decoration:none;font-size:13px}.navlinks a:hover{color:var(--cyan)}.hero{padding:70px 0 45px;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);border:1px solid #235b50;background:#0b2927;padding:6px 11px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}h1{font-size:clamp(38px,6vw,66px);line-height:1.04;letter-spacing:-2.4px;margin:19px 0}.gradient{background:linear-gradient(90deg,#fff,#72dfff 55%,#91a9ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:16px;max-width:610px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{border:1px solid var(--line);border-radius:12px;padding:11px 16px;color:var(--text);background:var(--panel2);cursor:pointer;font-weight:700}.btn.primary{background:linear-gradient(110deg,#1e9dc6,#536fe8);border:0;color:white;box-shadow:0 8px 25px #2476bb44}.btn:hover{transform:translateY(-1px);filter:brightness(1.12)}.hero-card{border:1px solid #294765;background:linear-gradient(145deg,#122c45,#0b1728);border-radius:24px;padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero-card:before{content:"";position:absolute;width:210px;height:210px;border:1px solid #4fc9f533;border-radius:50%;right:-55px;top:-55px;box-shadow:0 0 0 24px #4fc9f50b,0 0 0 48px #4fc9f508}.orbit-art{height:170px;display:grid;place-items:center;color:var(--cyan);font-size:82px;text-shadow:0 0 35px #48d6ff88}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#071421aa;border:1px solid #29415b;border-radius:13px;padding:12px}.stat b{font-size:22px;display:block}.stat span{color:var(--muted);font-size:11px}.section{padding:38px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:19px}.section h2{font-size:27px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px}.search{width:min(310px,100%);padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#0c1929;color:var(--text);outline:none}.search:focus{border-color:var(--cyan)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}.chip{padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:#0d1a2a;color:var(--muted);font-size:12px;cursor:pointer}.chip.active{background:#123c51;border-color:#2a9ec0;color:#b9f0ff}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.topic{background:linear-gradient(145deg,#102137,#0b1727);border:1px solid var(--line);border-radius:16px;padding:17px;cursor:pointer;transition:.18s;min-height:145px}.topic:hover{border-color:#398eb1;transform:translateY(-3px);box-shadow:0 12px 28px #0003}.topic-top{display:flex;justify-content:space-between;align-items:center}.topic-icon{width:36px;height:36px;display:grid;place-items:center;background:#12334a;border-radius:11px;color:var(--cyan);font-size:18px}.level{font-size:10px;color:var(--green);border:1px solid #245849;padding:4px 7px;border-radius:99px}.topic h3{font-size:15px;margin:12px 0 3px}.topic p{font-size:12px;color:var(--muted);margin:0}.lab{display:grid;grid-template-columns:1fr 1fr;gap:16px}.lab-card{border:1px solid var(--line);background:linear-gradient(145deg,#102137,#0b1727);border-radius:18px;padding:20px}.lab-card h3{margin:0 0 5px}.lab-card p{color:var(--muted);font-size:13px;margin:0 0 15px}.control{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin:12px 0;color:var(--muted);font-size:13px}.control input{grid-column:1/-1;width:100%;accent-color:var(--cyan)}.value{color:var(--cyan);font-weight:800;font-variant-numeric:tabular-nums}.canvas-wrap{background:#071421;border:1px solid #25415c;border-radius:13px;overflow:hidden}.canvas-wrap canvas{display:block;width:100%;height:230px}.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#a9eaff;background:#071421;border:1px solid #23435d;padding:11px 13px;border-radius:10px;overflow-wrap:anywhere}.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.info{padding:17px;border:1px solid var(--line);border-radius:15px;background:#0d1a2a}.info b{display:block;margin-bottom:5px}.info span{font-size:12px;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:40px;padding:25px 0;color:var(--muted);font-size:12px}.modal{position:fixed;inset:0;background:#020812cc;display:none;place-items:center;padding:18px;z-index:30}.modal.open{display:grid}.modal-box{width:min(680px,100%);max-height:88vh;overflow:auto;background:#0d1b2d;border:1px solid #31506c;border-radius:20px;padding:23px;box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.close{background:#1b3047;color:white;border:1px solid var(--line);border-radius:9px;padding:5px 10px;cursor:pointer}.modal-box h2{margin:0}.modal-box p,.modal-box li{color:var(--muted);font-size:14px}.modal-box h3{font-size:15px;margin:20px 0 7px}.hint{border-left:3px solid var(--cyan);padding:9px 12px;background:#102b3d;color:#c7eaff;font-size:13px;border-radius:0 9px 9px 0}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:45px}.hero-card{max-width:520px}.grid{grid-template-columns:repeat(2,1fr)}.lab{grid-template-columns:1fr}.navlinks{display:none}.section-head{align-items:start;flex-direction:column}.search{width:100%}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:18px}.hero{gap:22px}h1{letter-spacing:-1.5px}.info-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap nav">
+  <div class="brand"><div class="atom">⚛</div><div>PHYSICS INTERACTIVE LAB<small>CLASS XI • LEARN BY EXPLORING</small></div></div>
+  <nav class="navlinks"><a href="#topics">Topics</a><a href="#lab">Virtual Lab</a><a href="#about">About</a></nav>
+</div></header>
+<main>
+<section class="wrap hero">
+ <div><span class="eyebrow"><i class="dot"></i> CLASS XI PHYSICS • BSEB</span>
+  <h1>Understand Physics.<br><span class="gradient">Don't just memorize it.</span></h1>
+  <p>Explore the laws of nature through clear explanations, mathematical ideas and interactive experiments. Physics को केवल याद नहीं, समझकर सीखें।</p>
+  <div class="actions"><a class="btn primary" href="#topics" style="text-decoration:none">Explore Topics ↗</a><a class="btn" href="#lab" style="text-decoration:none">Open Virtual Lab</a></div>
+ </div>
+ <div class="hero-card"><div class="orbit-art">⚛</div><div class="stats">
+  <div class="stat"><b>26</b><span>Learning modules</span></div><div class="stat"><b>02</b><span>Languages</span></div><div class="stat"><b>∞</b><span>Curiosity</span></div>
+ </div></div>
+</section>
+<section class="wrap section" id="topics">
+ <div class="section-head"><div><h2>Explore Physics Topics</h2><div class="sub">Choose a concept to open its learning panel. / किसी विषय को चुनें।</div></div><input class="search" id="search" type="search" placeholder="Search topics / विषय खोजें..."></div>
+ <div class="filters" id="filters"><button class="chip active" data-filter="All">All Topics</button><button class="chip" data-filter="Easy">Easy Level</button><button class="chip" data-filter="Advanced">Advanced Level</button><button class="chip" data-filter="Creative">Creative Topics</button></div>
+ <div class="grid" id="topicGrid"></div>
+</section>
+<section class="wrap section" id="lab">
+ <div class="section-head"><div><h2>Virtual Physics Lab</h2><div class="sub">Change the values and observe what happens. / मान बदलें और परिणाम देखें।</div></div></div>
+ <div class="lab">
+  <div class="lab-card"><h3>Projectile Motion Simulator</h3><p>Launch an object at an angle and observe its parabolic path. कोण और वेग बदलकर पथ देखें।</p>
+   <div class="control"><label for="speed">Initial velocity (u)</label><span class="value" id="speedVal">20 m/s</span><input id="speed" type="range" min="5" max="40" value="20"></div>
+   <div class="control"><label for="angle">Launch angle (θ)</label><span class="value" id="angleVal">45°</span><input id="angle" type="range" min="10" max="80" value="45"></div>
+   <div class="formula" id="results">Time of flight = 2u sinθ / g</div>
+  </div>
+  <div class="lab-card"><h3>Trajectory Visualization</h3><p>Ideal projectile: air resistance is ignored and launch/landing heights are equal.</p><div class="canvas-wrap"><canvas id="projectile" width="620" height="300" aria-label="Projectile trajectory graph"></canvas></div><div class="sub" style="margin-top:9px">Model uses g = 9.8 m/s². यह एक simplified physics model है।</div></div>
+ </div>
+</section>
+<section class="wrap section" id="about"><div class="section-head"><div><h2>How this lab helps</h2><div class="sub">A learning companion for students.</div></div></div>
+ <div class="info-grid"><div class="info"><b>Understand concepts</b><span>Simple English + Hindi explanations with key ideas.</span></div><div class="info"><b>Visualize the laws</b><span>Diagrams and simulations make invisible ideas easier to see.</span></div><div class="info"><b>Learn by testing</b><span>Change variables, observe results and ask why they change.</span></div></div>
+</section>
+</main>
+<footer><div class="wrap">PHYSICS INTERACTIVE LAB • Class XI learning project<br>Educational model only. Always verify concepts, units and calculations with your textbook/teacher.</div></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><div class="modal-head"><div><div class="eyebrow">TOPIC EXPLORER</div><h2 id="modalTitle" style="margin-top:10px"></h2></div><button class="close" id="closeModal" aria-label="Close">✕</button></div><div id="modalBody"></div></div></div>
+<script>
+const topics=[
+["Newton's First Law of Motion","न्यूटन का प्रथम गति नियम","Easy","⚖","An object remains at rest or in uniform straight-line motion unless acted upon by a net external force."],
+["Newton's Second Law of Motion","न्यूटन का द्वितीय गति नियम","Easy","F","Net force determines the rate of change of momentum. For constant mass, F = ma."],
+["Newton's Third Law of Motion","न्यूटन का तृतीय गति नियम","Easy","↔","For every action, there is an equal and opposite reaction. The two forces act on different bodies."],
+["Types of Motion","गति के प्रकार","Easy","➜","Study linear, circular and rotational motion with everyday examples."],
+["Scalar and Vector Quantities","अदिश और सदिश राशियाँ","Easy","→","Scalars have magnitude only; vectors have both magnitude and direction."],
+["Work, Energy and Power","कार्य, ऊर्जा और शक्ति","Easy","⚡","Explore work, kinetic energy, potential energy and the rate of doing work."],
+["Types of Friction","घर्षण के प्रकार","Easy","▤","Understand static, limiting, sliding and rolling friction."],
+["Simple Pendulum","सरल लोलक","Easy","⏱","Explore periodic motion and the factors affecting the time period."],
+["SI Units and Dimensions","SI मात्रक और विमाएँ","Easy","㎏","Learn fundamental quantities, derived units and dimensional formulae."],
+["Transverse and Longitudinal Waves","अनुप्रस्थ और अनुदैर्ध्य तरंगें","Easy","〰","Compare particle vibration direction in two kinds of waves."],
+["Modes of Heat Transfer","ऊष्मा संचरण के तरीके","Easy","♨","Understand conduction, convection and radiation."],
+["Pressure in Fluids","द्रवों में दाब","Easy","💧","Explore pressure in liquids, its dependence on depth and applications."],
+["Projectile Motion","प्रक्षेप्य गति","Advanced","⌁","Study trajectory, time of flight, maximum height and horizontal range."],
+["Bernoulli's Theorem","बर्नौली का प्रमेय","Advanced","≈","Understand the relation between pressure, speed and height in ideal fluid flow."],
+["Kepler's Laws of Planetary Motion","केप्लर के ग्रह गति के नियम","Advanced","◎","Explore the three laws describing planetary orbits."],
+["Stress-Strain Curve","प्रतिबल-विकृति वक्र","Advanced","∿","Study elastic behaviour, yield point and breaking point."],
+["Simple Harmonic Motion (SHM)","सरल आवर्त गति","Advanced","↝","Understand restoring force, displacement, velocity and acceleration in SHM."],
+["Laws of Thermodynamics","ऊष्मागतिकी के नियम","Advanced","♨","Explore energy, heat, work and the direction of natural processes."],
+["Kinetic Theory of Gases","गैसों का अणुगति सिद्धांत","Advanced","⁙","Connect molecular motion with temperature and gas pressure."],
+["Conservation of Angular Momentum","कोणीय संवेग संरक्षण","Advanced","⟳","Understand why angular momentum remains constant when external torque is zero."],
+["Rolling Motion","लुढ़कन गति","Advanced","◉","Explore combined translational and rotational motion."],
+["Formation of Stationary Waves","स्थिर तरंगों का निर्माण","Advanced","≋","Study nodes, antinodes and superposition of waves."],
+["Physics in Everyday Life","दैनिक जीवन में भौतिकी","Creative","⌂","Connect physics principles with common household activities and devices."],
+["Physics in Sports","खेलों में भौतिकी","Creative","⚽","Explore force, motion, friction, momentum and projectile motion in sports."],
+["Physics in Automobiles","वाहनों में भौतिकी","Creative","🚘","Understand seat belts, airbags, braking and vehicle motion."],
+["Physics of Satellites","उपग्रहों की भौतिकी","Creative","🛰","Explore satellite orbits and the role of gravity and centripetal acceleration."]
+];
+let activeFilter="All";
+const grid=document.getElementById("topicGrid");
+function renderTopics(){const q=document.getElementById("search").value.toLowerCase();const list=topics.filter(t=>(activeFilter==="All"||t[2]===activeFilter)&&(`${t[0]} ${t[1]} ${t[4]}`).toLowerCase().includes(q));grid.innerHTML=list.map((t)=>`<article class="topic" tabindex="0" role="button" data-title="${t[0].replaceAll('"','&quot;')}"><div class="topic-top"><div class="topic-icon">${t[3]}</div><span class="level">${t[2]}</span></div><h3>${t[0]}</h3><p>${t[1]}</p></article>`).join("")||'<p class="sub">No topics found. / कोई विषय नहीं मिला।</p>';grid.querySelectorAll(".topic").forEach(card=>{const open=()=>showTopic(card.dataset.title);card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}})});}
+function showTopic(title){const t=topics.find(x=>x[0]===title);if(!t)return;document.getElementById("modalTitle").textContent=t[0];document.getElementById("modalBody").innerHTML=`<p><b>${t[1]}</b></p><h3>Core idea / मुख्य विचार</h3><p>${t[4]}</p><h3>Learn this topic</h3><ul><li>Definition and physical meaning / परिभाषा और अर्थ</li><li>Important laws and formulae / मुख्य नियम और सूत्र</li><li>Step-by-step derivation where applicable / आवश्यक व्युत्पत्ति</li><li>Diagram, examples and real-life applications / चित्र और उपयोग</li><li>Practice questions and a short quiz / अभ्यास प्रश्न</li></ul><div class="hint">This is the first website version. Detailed bilingual lessons and dedicated simulations will be added topic by topic.</div>`;document.getElementById("modal").classList.add("open");}
+document.getElementById("search").addEventListener("input",renderTopics);
+document.getElementById("filters").addEventListener("click",e=>{if(!e.target.matches("button"))return;activeFilter=e.target.dataset.filter;document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b===e.target));renderTopics()});
+document.getElementById("closeModal").addEventListener("click",()=>document.getElementById("modal").classList.remove("open"));
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("modal").classList.remove("open")});
+const speed=document.getElementById("speed"),angle=document.getElementById("angle"),canvas=document.getElementById("projectile"),ctx=canvas.getContext("2d");
+function updateSimulation(){const u=Number(speed.value),deg=Number(angle.value),theta=deg*Math.PI/180,g=9.8;const T=2*u*Math.sin(theta)/g,H=(u*u*Math.sin(theta)**2)/(2*g),R=(u*u*Math.sin(2*theta))/g;document.getElementById("speedVal").textContent=u+" m/s";document.getElementById("angleVal").textContent=deg+"°";document.getElementById("results").innerHTML=`Time of flight (T) = <b>${T.toFixed(2)} s</b><br>Maximum height (H) = <b>${H.toFixed(2)} m</b><br>Horizontal range (R) = <b>${R.toFixed(2)} m</b>`;drawPath(u,theta,T,R,H,g);}
+function drawPath(u,theta,T,R,H,g){const w=canvas.width,h=canvas.height,pad=42;ctx.clearRect(0,0,w,h);ctx.strokeStyle="#28445f";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad,15);ctx.lineTo(pad,h-pad);ctx.lineTo(w-15,h-pad);ctx.stroke();ctx.fillStyle="#9db0c8";ctx.font="13px Arial";ctx.fillText("Height (m)",pad+7,20);ctx.fillText("Range (m)",w-100,h-12);const maxR=Math.max(R*1.15,5),maxH=Math.max(H*1.3,5);ctx.strokeStyle="#55d6ff";ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<=100;i++){const t=T*i/100,x=u*Math.cos(theta)*t,y=u*Math.sin(theta)*t-.5*g*t*t;const px=pad+(x/maxR)*(w-pad-25),py=h-pad-(y/maxH)*(h-pad-35);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}ctx.stroke();ctx.fillStyle="#61e6b1";ctx.beginPath();ctx.arc(pad+(R/maxR)*(w-pad-25),h-pad,4,0,Math.PI*2);ctx.fill();ctx.fillStyle="#c9d8e8";ctx.font="12px Arial";ctx.fillText("Launch",pad+5,h-pad-10);}
+speed.addEventListener("input",updateSimulation);angle.addEventListener("input",updateSimulation);
+renderTopics();updateSimulation();
+</script>
+</body>
+</html>
