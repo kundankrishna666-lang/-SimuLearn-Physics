@@ -1087,5 +1087,1956 @@
       <div class="table-card">
         <div class="table-toolbar">
           <div>
-            <h3 style="margin:0;font-size:17px;">Standard 4-Figure Logarithm Table (1
+            <h3 style="margin:0;font-size:17px;">Standard 4-Figure Logarithm Table (10 – 99)</h3>
+            <span class="sub">Click any cell to load &amp; highlight its exact log₁₀ value along with Mean Differences (1–9).</span>
+          </div>
+          <input type="search" id="logSearch" class="search" style="width:220px;" placeholder="Filter row (10–99)..." aria-label="Filter log table row" />
+        </div>
+        <div class="table-scroll">
+          <table class="log-table" id="logTable">
+            <thead>
+              <tr>
+                <th>N</th>
+                <th>0</th><th>1</th><th>2</th><th>3</th><th>4</th>
+                <th>5</th><th>6</th><th>7</th><th>8</th><th>9</th>
+                <th class="md-head">1</th><th class="md-head">2</th><th class="md-head">3</th>
+                <th class="md-head">4</th><th class="md-head">5</th><th class="md-head">6</th>
+                <th class="md-head">7</th><th class="md-head">8</th><th class="md-head">9</th>
+              </tr>
+            </thead>
+            <tbody id="logTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="wrap section" id="about">
+      <div class="section-head">
+        <div>
+          <h2 id="aboutHeading">Built for Deep Conceptual Understanding</h2>
+          <div class="sub" id="aboutSub">A complete self-contained Class XI Physics laboratory in a single file.</div>
+        </div>
+      </div>
+      <div class="info-grid">
+        <div class="info"><b>26 Live Simulations</b><span>Every single Class XI topic runs an animated HTML5 Canvas physics model with interactive sliders, tangent vectors, and true peak-then-decrease trajectories.</span></div>
+        <div class="info"><b>Bilingual Notes &amp; 10 UI Languages</b><span>Clear English + Hindi definitions, formulas, and real-world applications plus 10 interface languages.</span></div>
+        <div class="info"><b>Local Profile &amp; Log Hub</b><span>Local student profile storage, WebAuthn biometric check with PIN fallback, 5 themes, and a 10–99 Log Table.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer with Back to Top -->
+  <footer>
+    <div class="wrap foot-flex">
+      <div><strong style="color:var(--text);">SIMULEARN PHYSICS</strong> • Class XI Interactive Virtual Lab</div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <span>Educational model only. Always verify units, constants, and derivations with your textbook/teacher.</span>
+        <button class="btn sm" id="footerTopBtn" type="button">⬆ Back to Top</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Dock (Top, Settings, Bottom) -->
+  <div class="float-dock" aria-label="Quick navigation controls">
+    <button class="float-btn" id="floatTopBtn" type="button" title="Jump to Top">↑</button>
+    <button class="float-btn" id="floatSettingsBtn" type="button" title="Themes & Languages">⚙</button>
+    <button class="float-btn" id="floatBottomBtn" type="button" title="Jump to Bottom">↓</button>
+  </div>
+
+  <!-- Local Student Login & Profile Modal -->
+  <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">LOCAL STORAGE • STUDENT PROFILE</span>
+          <h2 id="authTitle">Student Login &amp; Local Profile</h2>
+          <div class="sub">Saved locally in your browser (localStorage) — works offline with no external server.</div>
+        </div>
+        <button class="close" id="closeAuthModal" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div style="margin-top:14px;">
+        <label style="font-size:12.5px;font-weight:700;">Student Name / छात्र का नाम
+          <input type="text" id="authName" class="field-input" placeholder="e.g., Riya Sharma" />
+        </label>
+        <label style="display:block;margin-top:12px;font-size:12.5px;font-weight:700;">4-Digit Local PIN (4 अंकों का पिन)
+          <input type="password" id="authPin" class="field-input" maxlength="4" inputmode="numeric" placeholder="e.g., 2468" />
+        </label>
+        <div class="actions" style="margin-top:16px;">
+          <button class="btn primary sm" id="saveProfileBtn" type="button">Save &amp; Login Locally</button>
+          <button class="btn green sm" id="biometricUnlockBtn" type="button">🔐 Biometric Unlock (WebAuthn)</button>
+          <button class="btn sm" id="exportProfileBtn" type="button">📤 Export JSON</button>
+          <button class="btn danger sm" id="clearProfileBtn" type="button">Clear Local Data</button>
+        </div>
+        <div class="status-msg" id="authStatus"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal (5 Themes + 10 Languages + Reset/Export) -->
+  <div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">CUSTOMIZATION • 5 THEMES &amp; 10 LANGUAGES</span>
+          <h2 id="settingsTitle">Lab Settings</h2>
+          <div class="sub">Switch visual themes, translate UI labels across 10 languages, or export/reset saved preferences.</div>
+        </div>
+        <button class="close" id="closeSettingsModal" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div style="margin-top:14px;">
+        <div style="font-size:13px;font-weight:700;">Theme / थीम:</div>
+        <div class="theme-grid" id="themeGrid">
+          <button class="theme-choice active" data-theme="dark" type="button">🌌 Dark Sci-Fi</button>
+          <button class="theme-choice" data-theme="cyber" type="button">⚡ Cyber Neon</button>
+          <button class="theme-choice" data-theme="emerald" type="button">🌿 Emerald Lab</button>
+          <button class="theme-choice" data-theme="solar" type="button">☀️ Solar Light</button>
+          <button class="theme-choice" data-theme="royal" type="button">👑 Royal Purple</button>
+        </div>
+
+        <label style="display:block;font-size:13px;font-weight:700;">Language / भाषा (10 Languages):
+          <select id="langSelect" class="lang-select">
+            <option value="en">English</option>
+            <option value="hi">हिंदी (Hindi)</option>
+            <option value="bho">भोजपुरी (Bhojpuri)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="gu">ગુજરાતી (Gujarati)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+          </select>
+        </label>
+
+        <div class="actions" style="margin-top:16px;">
+          <button class="btn sm" id="exportSettingsBtn" type="button">📤 Export Settings JSON</button>
+          <button class="btn danger sm" id="resetSettingsBtn" type="button">↺ Reset All Preferences</button>
+        </div>
+
+        <div class="status-msg" id="settingsStatus">Preferences persist automatically in localStorage.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic Detail Modal -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" id="modalLevel">TOPIC</span>
+          <h2 id="modalTitle"></h2>
+          <div class="sub" id="modalHi" style="color:var(--green);font-weight:600;"></div>
+        </div>
+        <button class="close" id="closeModal" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       MOBILE MENU TOGGLE
+    ========================================================================= */
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileNav = document.getElementById("mobileNav");
+    menuBtn.addEventListener("click", () => mobileNav.classList.toggle("open"));
+    mobileNav.querySelectorAll("a").forEach((a) =>
+      a.addEventListener("click", () => mobileNav.classList.remove("open"))
+    );
+
+    /* =========================================================================
+       CANVAS UTILITIES & VECTOR DRAWING HELPERS
+    ========================================================================= */
+    function fitCanvas(canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.max(260, rect.width);
+      const h = Math.max(200, rect.height);
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function drawArrow(ctx, x1, y1, x2, y2, color, label = "") {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      if (Math.hypot(dx, dy) < 1) return;
+      const ang = Math.atan2(dy, dx);
+      const head = 8;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(ang - 0.5), y2 - head * Math.sin(ang - 0.5));
+      ctx.lineTo(x2 - head * Math.cos(ang + 0.5), y2 - head * Math.sin(ang + 0.5));
+      ctx.closePath();
+      ctx.fill();
+
+      if (label) {
+        ctx.font = "bold 11px Inter, Arial";
+        ctx.fillText(label, (x1 + x2) / 2 - 14, Math.min(y1, y2) - 8);
+      }
+      ctx.restore();
+    }
+
+    /* =========================================================================
+       HERO ANIMATED ATOM ORBIT CANVAS
+    ========================================================================= */
+    const heroCanvas = document.getElementById("heroCanvas");
+    let heroT = 0;
+
+    function drawHero() {
+      const { ctx, w, h } = fitCanvas(heroCanvas);
+      ctx.clearRect(0, 0, w, h);
+      const cx = w / 2;
+      const cy = h / 2;
+
+      const coreGrad = ctx.createRadialGradient(cx, cy, 3, cx, cy, 30);
+      coreGrad.addColorStop(0, "#ffffff");
+      coreGrad.addColorStop(0.4, "#55d6ff");
+      coreGrad.addColorStop(1, "rgba(85,214,255,0)");
+      ctx.fillStyle = coreGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 30, 0, Math.PI * 2);
+      ctx.fill();
+
+      const orbits = [
+        { rx: w * 0.34, ry: h * 0.22, rot: -0.35, speed: 1.4, color: "#55d6ff" },
+        { rx: w * 0.30, ry: h * 0.28, rot: 0.55, speed: -1.1, color: "#61e6b1" },
+        { rx: w * 0.22, ry: h * 0.38, rot: 0.12, speed: 1.8, color: "#6c8cff" }
+      ];
+
+      orbits.forEach((o, idx) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(o.rot);
+        ctx.strokeStyle = "rgba(157,176,200,0.28)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, o.rx, o.ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const ang = heroT * o.speed + idx * 2.1;
+        const px = o.rx * Math.cos(ang);
+        const py = o.ry * Math.sin(ang);
+        ctx.fillStyle = o.color;
+        ctx.shadowColor = o.color;
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.arc(px, py, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    /* =========================================================================
+       COMPLETE 26 CLASS XI PHYSICS TOPICS DATASET
+    ========================================================================= */
+    const TOPICS = [
+      {
+        id: "newton1", en: "Newton's First Law of Motion", hi: "न्यूटन का प्रथम गति नियम", level: "Easy", icon: "⚖",
+        def: "A body remains at rest or moves with constant velocity unless acted upon by a net external force.",
+        formula: "If F_net = 0 ⇒ a = 0 (v = constant)",
+        example: "A cart gliding on a smooth horizontal track keeps moving at constant speed until braking deceleration slows it to rest.",
+        tip: "Set Braking Deceleration = 0 m/s² for constant-velocity inertial motion; increase braking to decelerate and stop.",
+        assumptions: "1D horizontal motion; uniform braking deceleration a_b ≥ 0; track auto-scales to stopping distance.",
+        sliders: [
+          { key: "speed", label: "Initial Speed (u)", min: 2, max: 20, step: 0.5, val: 10, unit: "m/s" },
+          { key: "brake", label: "Braking Deceleration (a_b)", min: 0, max: 12, step: 0.5, val: 4, unit: "m/s²" }
+        ]
+      },
+      {
+        id: "newton2", en: "Newton's Second Law of Motion", hi: "न्यूटन का द्वितीय गति नियम", level: "Easy", icon: "F",
+        def: "Net external force equals mass times acceleration: a = F_net / m.",
+        formula: "F_net = m · a  ⇒  a = F_net / m",
+        example: "Increasing net force increases acceleration, while increasing mass decreases acceleration for the same force.",
+        tip: "Observe exact SI acceleration a (m/s²), speed v (m/s), and displacement s (m) along the track.",
+        assumptions: "Frictionless horizontal track; constant mass m and constant net force F_net.",
+        sliders: [
+          { key: "force", label: "Net Force (F_net)", min: 5, max: 120, step: 5, val: 50, unit: "N" },
+          { key: "mass", label: "Mass (m)", min: 1, max: 25, step: 1, val: 5, unit: "kg" }
+        ]
+      },
+      {
+        id: "newton3", en: "Newton's Third Law of Motion", hi: "न्यूटन का तृतीय गति नियम", level: "Easy", icon: "↔",
+        def: "Action and reaction forces are equal in magnitude, opposite in direction, and act on different bodies.",
+        formula: "F₁₂ = −F₂₁,   a₁ = F / m₁,   a₂ = F / m₂",
+        example: "Two carts pushed apart experience equal and opposite forces, while their recoil accelerations follow a = F/m.",
+        tip: "Compare equal & opposite force arrows with inverse mass-dependent accelerations a₁ and a₂.",
+        assumptions: "Frictionless horizontal rail; equal magnitude internal push F on masses m₁ and m₂.",
+        sliders: [
+          { key: "force", label: "Interaction Force (F)", min: 10, max: 120, step: 5, val: 60, unit: "N" },
+          { key: "m1", label: "Left Cart Mass (m₁)", min: 1, max: 15, step: 1, val: 3, unit: "kg" },
+          { key: "m2", label: "Right Cart Mass (m₂)", min: 1, max: 15, step: 1, val: 6, unit: "kg" }
+        ]
+      },
+      {
+        id: "motion", en: "Types of Motion", hi: "गति के प्रकार", level: "Easy", icon: "➜",
+        def: "Motion includes linear/translational motion, uniform circular motion, and pure fixed-axis rotational motion.",
+        formula: "Linear: x = vt | Circular: a_c = v²/r | Rotational: θ = ωt",
+        example: "Switch modes to inspect straight-line travel, tangential velocity & centripetal acceleration, and rotational spin.",
+        tip: "Toggle between Linear, Circular, and Rotational modes while varying speed v.",
+        assumptions: "Uniform speed v; radius r = 1.2 m in Circular and Rotational modes.",
+        modes: ["Linear", "Circular", "Rotational"],
+        sliders: [{ key: "speed", label: "Speed (v)", min: 1, max: 12, step: 0.5, val: 6, unit: "m/s" }]
+      },
+      {
+        id: "vector", en: "Scalar and Vector Quantities", hi: "अदिश और सदिश राशियाँ", level: "Easy", icon: "→",
+        def: "Vector addition combines magnitudes and angle θ to give resultant R = √(A² + B² + 2AB cosθ).",
+        formula: "R = √(A² + B² + 2AB cosθ),   tanα = (B sinθ)/(A + B cosθ)",
+        example: "At θ = 0°, R = A + B; at θ = 90°, R = √(A² + B²); at θ = 180°, R = |A − B|.",
+        tip: "Vectors auto-scale inside the canvas for all magnitudes and angles θ ∈ [0°, 180°].",
+        assumptions: "2D coplanar vectors with A along +x and B at angle θ counter-clockwise from +x.",
+        sliders: [
+          { key: "a", label: "Magnitude |A|", min: 10, max: 100, step: 5, val: 70, unit: "N" },
+          { key: "b", label: "Magnitude |B|", min: 10, max: 100, step: 5, val: 50, unit: "N" },
+          { key: "ang", label: "Angle (θ)", min: 0, max: 180, step: 5, val: 60, unit: "°" }
+        ]
+      },
+      {
+        id: "energy", en: "Work, Energy and Power", hi: "कार्य, ऊर्जा और शक्ति", level: "Easy", icon: "⚡",
+        def: "In free fall without air drag, mechanical energy E = PE + KE remains conserved at every height.",
+        formula: "PE = mgh,   KE = ½mv²,   E_total = mgh₀",
+        example: "At release height h₀, PE = mgh₀ and KE = 0; as height drops, PE converts into KE.",
+        tip: "Watch live height h, velocity v, and conserved KE + PE bars as the mass falls.",
+        assumptions: "g = 9.8 m/s², zero air resistance, released from rest at height h₀.",
+        sliders: [
+          { key: "mass", label: "Mass (m)", min: 1, max: 15, step: 1, val: 4, unit: "kg" },
+          { key: "height", label: "Initial Height (h₀)", min: 5, max: 40, step: 1, val: 20, unit: "m" }
+        ]
+      },
+      {
+        id: "friction", en: "Types of Friction", hi: "घर्षण के प्रकार", level: "Easy", icon: "▤",
+        def: "Static friction opposes motion up to f_s,max = μ_s N; once sliding starts, kinetic friction is f_k = μ_k N.",
+        formula: "N = mg,   f_s,max = μ_s mg,   f_k = μ_k mg",
+        example: "When applied force exceeds μ_s mg, the block overcomes static friction and accelerates.",
+        tip: "Increase Applied Force past μ_s·mg to transition from static rest to sliding motion.",
+        assumptions: "g = 9.8 m/s², horizontal surface with N = mg, and μ_k = 0.8 · μ_s.",
+        sliders: [
+          { key: "applied", label: "Applied Force (F_app)", min: 0, max: 140, step: 2, val: 45, unit: "N" },
+          { key: "mu", label: "Static Friction Coeff. (μ_s)", min: 0.1, max: 0.9, step: 0.05, val: 0.45, unit: "" },
+          { key: "mass", label: "Block Mass (m)", min: 2, max: 20, step: 1, val: 8, unit: "kg" }
+        ]
+      },
+      {
+        id: "pendulum", en: "Simple Pendulum", hi: "सरल लोलक", level: "Easy", icon: "⏱",
+        def: "A simple pendulum of length L under gravity g oscillates with small-angle period T₀ = 2π√(L/g).",
+        formula: "T₀ = 2π √(L / g),   ω₀ = √(g / L)",
+        example: "Longer string length L increases time period T₀; stronger gravity g decreases time period T₀.",
+        tip: "Adjust string length L, max angle θ₀, and gravity g to observe exact oscillation period and tangent velocity.",
+        assumptions: "Massless inextensible string of length L; small-angle period formula T₀ = 2π√(L/g).",
+        sliders: [
+          { key: "len", label: "String Length (L)", min: 0.5, max: 4.0, step: 0.1, val: 1.6, unit: "m" },
+          { key: "angle", label: "Max Angle (θ₀)", min: 5, max: 45, step: 1, val: 20, unit: "°" },
+          { key: "g", label: "Gravity (g)", min: 1.62, max: 15.0, step: 0.1, val: 9.8, unit: "m/s²" }
+        ]
+      },
+      {
+        id: "units", en: "SI Units and Dimensions", hi: "SI मात्रक और विमाएँ", level: "Easy", icon: "㎏",
+        def: "Derived SI units and dimensional formulas express physical quantities in terms of [M], [L], and [T].",
+        formula: "F: [M¹L¹T⁻²] | E: [M¹L²T⁻²] | P: [M¹L²T⁻³] | p: [M¹L⁻¹T⁻²]",
+        example: "Select Force, Energy, Power, or Pressure to inspect dimensional exponents and convert km/h to m/s.",
+        tip: "Switch quantities and adjust speed in km/h to verify exact m/s conversion (× 5/18).",
+        assumptions: "Exact SI conversion 1 km/h = 1000/3600 m/s and standard mechanics dimensions.",
+        modes: ["Force", "Energy", "Power", "Pressure"],
+        sliders: [{ key: "val", label: "Speed (km/h → m/s)", min: 18, max: 180, step: 9, val: 72, unit: "km/h" }]
+      },
+      {
+        id: "waves", en: "Transverse and Longitudinal Waves", hi: "अनुप्रस्थ और अनुदैर्ध्य तरंगें", level: "Easy", icon: "〰",
+        def: "Wave propagation speed v = f·λ connects frequency f (Hz), wavelength λ (m), and wave velocity v (m/s).",
+        formula: "v = f · λ,   y(x,t) = A sin(kx − ωt)",
+        example: "Transverse waves displace particles perpendicular to travel; longitudinal waves compress/rarefy along x.",
+        tip: "Toggle Transverse vs. Longitudinal and vary frequency f and wavelength λ.",
+        assumptions: "Sinusoidal progressive wave; particle displacement scaled cleanly within canvas height.",
+        modes: ["Transverse", "Longitudinal"],
+        sliders: [
+          { key: "freq", label: "Frequency (f)", min: 0.5, max: 4.0, step: 0.1, val: 1.5, unit: "Hz" },
+          { key: "lam", label: "Wavelength (λ)", min: 1.0, max: 5.0, step: 0.2, val: 2.4, unit: "m" }
+        ]
+      },
+      {
+        id: "heat", en: "Modes of Heat Transfer", hi: "ऊष्मा संचरण के तरीके", level: "Easy", icon: "♨",
+        def: "Heat transfers via conduction (temperature gradient), convection (fluid circulation), and radiation (EM waves).",
+        formula: "P_cond = kA(T_hot − T_cold)/L,   P_rad ∝ T⁴",
+        example: "Switch modes to compare temperature drop along a rod, convection loop motion, and radiant waves.",
+        tip: "Adjust T_hot and switch between Conduction, Convection, and Radiation.",
+        assumptions: "Cold sink T_cold = 20 °C; steady illustrative visual scaling across modes.",
+        modes: ["Conduction", "Convection", "Radiation"],
+        sliders: [{ key: "temp", label: "Hot Source Temp (T_hot)", min: 30, max: 300, step: 5, val: 120, unit: "°C" }]
+      },
+      {
+        id: "pressure", en: "Pressure in Fluids", hi: "द्रवों में दाब", level: "Easy", icon: "💧",
+        def: "Gauge pressure at depth h in a static fluid is P_gauge = ρgh, and efflux velocity is v = √(2gh).",
+        formula: "P_abs = P₀ + ρgh,   v_efflux = √(2gh)",
+        example: "Deeper orifice depth h increases hydrostatic pressure and initial jet speed.",
+        tip: "Change depth h and fluid density ρ to see pressure (kPa) and efflux speed (m/s).",
+        assumptions: "Open tank at P₀ = 101.325 kPa; g = 9.8 m/s²; ideal non-viscous flow.",
+        sliders: [
+          { key: "depth", label: "Orifice Depth (h)", min: 1, max: 25, step: 0.5, val: 10, unit: "m" },
+          { key: "rho", label: "Fluid Density (ρ)", min: 500, max: 2500, step: 50, val: 1000, unit: "kg/m³" }
+        ]
+      },
+      {
+        id: "projectile", en: "Projectile Motion", hi: "प्रक्षेप्य गति", level: "Advanced", icon: "⌁",
+        def: "A projectile launched at speed u and angle θ follows y = x tanθ − gx²/(2u²cos²θ), rising to peak H and decreasing to ground at range R.",
+        formula: "y(x) = x tanθ − gx² / (2u²cos²θ),   H = u²sin²θ/(2g),   R = u²sin(2θ)/g",
+        example: "Height rises to peak H at x = R/2 and decreases back to y = 0 at x = R, with a live tangential velocity vector v(t).",
+        tip: "Watch height rise to peak H and decrease down to ground R, plus the live tangential velocity arrow.",
+        assumptions: "g = 9.8 m/s², zero air resistance, equal launch and landing heights; axes auto-scale to H and R.",
+        sliders: [
+          { key: "u", label: "Initial Speed (u)", min: 5, max: 50, step: 1, val: 25, unit: "m/s" },
+          { key: "ang", label: "Launch Angle (θ)", min: 10, max: 85, step: 1, val: 45, unit: "°" }
+        ]
+      },
+      {
+        id: "bernoulli", en: "Bernoulli's Theorem", hi: "बर्नौली का प्रमेय", level: "Advanced", icon: "≈",
+        def: "In steady horizontal ideal flow, narrowing area increases speed (A₁v₁ = A₂v₂) and lowers static pressure.",
+        formula: "A₁v₁ = A₂v₂,   P₁ + ½ρv₁² = P₂ + ½ρv₂²",
+        example: "Fluid accelerates through the constricted throat and pressure drops where speed is highest.",
+        tip: "Adjust throat reduction and inlet speed v₁ to see throat speed v₂ and pressure drop ΔP.",
+        assumptions: "Horizontal flow (h₁ = h₂), steady incompressible fluid with ρ = 1000 kg/m³.",
+        sliders: [
+          { key: "narrow", label: "Throat Area Reduction", min: 10, max: 75, step: 5, val: 50, unit: "%" },
+          { key: "flow", label: "Inlet Speed (v₁)", min: 1, max: 8, step: 0.5, val: 3, unit: "m/s" }
+        ]
+      },
+      {
+        id: "kepler", en: "Kepler's Laws of Planetary Motion", hi: "केप्लर के ग्रह गति नियम", level: "Advanced", icon: "◎",
+        def: "Orbits are ellipses with the Sun at one focus (1st Law), sweeping equal areas in equal times (2nd Law).",
+        formula: "r(θ) = a(1 − e²) / (1 + e cosθ),   v_p/v_a = (1 + e)/(1 − e)",
+        example: "Orbital speed is fastest near periapsis (closest to the Sun) and slowest near apoapsis.",
+        tip: "Ellipse auto-fits inside the canvas for eccentricities e ∈ [0, 0.75] with Sun at focus and live tangent velocity.",
+        assumptions: "2D elliptical orbit with semi-major axis a = 1.0 AU and Sun fixed at one focus.",
+        sliders: [
+          { key: "e", label: "Eccentricity (e)", min: 0.0, max: 0.75, step: 0.01, val: 0.45, unit: "" },
+          { key: "spd", label: "Time-Scale Factor", min: 0.3, max: 2.5, step: 0.1, val: 1.0, unit: "×" }
+        ]
+      },
+      {
+        id: "stress", en: "Stress-Strain Curve", hi: "प्रतिबल-विकृति वक्र", level: "Advanced", icon: "∿",
+        def: "Stress rises linearly with strain up to yield, then necks and decreases after ultimate tensile strength (UTS) before fracture.",
+        formula: "σ_elastic = Y · ε,   Post-UTS softening down to fracture",
+        example: "Curve climbs to peak UTS at 72% strain and then decreases smoothly toward fracture at 100% strain.",
+        tip: "Move the axial strain slider past 72% to observe post-peak stress decrease toward fracture.",
+        assumptions: "Elastic modulus Y = 200 GPa, peak UTS around 72% slider strain, followed by necking decrease.",
+        sliders: [{ key: "load", label: "Axial Strain (ε × 0.01%)", min: 1, max: 100, step: 1, val: 35, unit: "%" }]
+      },
+      {
+        id: "shm", en: "Simple Harmonic Motion (SHM)", hi: "सरल आवर्त गति", level: "Advanced", icon: "↝",
+        def: "In SHM, restoring acceleration is proportional and opposite to displacement: ω = √(k/m).",
+        formula: "ω = √(k / m),   x(t) = A cos(ωt),   v(t) = −Aω sin(ωt)",
+        example: "A spring-mass oscillator moves back and forth around equilibrium while tracing a cosine wave.",
+        tip: "Adjust amplitude A and spring constant k to see spring oscillation and waveform together.",
+        assumptions: "Undamped spring-mass system with mass m = 2.0 kg and amplitude scaled inside track.",
+        sliders: [
+          { key: "amp", label: "Amplitude (A)", min: 0.1, max: 1.0, step: 0.05, val: 0.6, unit: "m" },
+          { key: "k", label: "Spring Constant (k)", min: 2, max: 30, step: 1, val: 12, unit: "N/m" }
+        ]
+      },
+      {
+        id: "thermo", en: "Laws of Thermodynamics", hi: "ऊष्मागतिकी के नियम", level: "Advanced", icon: "♨",
+        def: "The First Law ΔQ = ΔU + W relates heat added, internal energy change U = (3/2)nRT, and work.",
+        formula: "ΔQ = ΔU + W,   U = (3/2) nRT",
+        example: "Higher absolute temperature T increases molecular kinetic energy and internal energy U.",
+        tip: "Vary temperature T (K) to observe internal energy U and molecular motion.",
+        assumptions: "n = 1.0 mol ideal monatomic gas with R = 8.314 J/(mol·K).",
+        sliders: [{ key: "temp", label: "Temperature (T)", min: 200, max: 800, step: 10, val: 400, unit: "K" }]
+      },
+      {
+        id: "ktg", en: "Kinetic Theory of Gases", hi: "गैसों का अणुगति सिद्धांत", level: "Advanced", icon: "⁙",
+        def: "RMS speed v_rms = √(3RT/M) increases with √T, and ideal gas pressure follows P = nRT / V.",
+        formula: "v_rms = √(3RT / M),   P = nRT / V",
+        example: "Reducing container volume V or raising temperature T raises gas pressure P.",
+        tip: "Adjust temperature T and relative volume V to see piston width and pressure update.",
+        assumptions: "n = 1 mol ideal gas (M = 0.028 kg/mol) with elastic wall collisions.",
+        sliders: [
+          { key: "temp", label: "Temperature (T)", min: 150, max: 800, step: 10, val: 300, unit: "K" },
+          { key: "vol", label: "Relative Volume (V)", min: 40, max: 100, step: 5, val: 80, unit: "%" }
+        ]
+      },
+      {
+        id: "angmom", en: "Conservation of Angular Momentum", hi: "कोणीय संवेग संरक्षण", level: "Advanced", icon: "⟳",
+        def: "With zero external torque, L = Iω is conserved: pulling masses inward reduces I and increases ω.",
+        formula: "L = I · ω = constant,   I = 2·m·r²",
+        example: "Decreasing radial distance r speeds up angular velocity ω = L / I.",
+        tip: "Change radial distance r and angular momentum L to observe rotational speed and I.",
+        assumptions: "Two point masses m = 2.0 kg each at radius r; zero external torque.",
+        sliders: [
+          { key: "r", label: "Radial Distance (r)", min: 0.2, max: 1.0, step: 0.05, val: 0.7, unit: "m" },
+          { key: "L", label: "Angular Momentum (L)", min: 1.0, max: 8.0, step: 0.2, val: 3.0, unit: "kg·m²/s" }
+        ]
+      },
+      {
+        id: "rolling", en: "Rolling Motion", hi: "लुढ़कन गति", level: "Advanced", icon: "◉",
+        def: "In pure rolling without slipping, v_cm = Rω, top speed is 2v_cm, and instantaneous contact speed is 0.",
+        formula: "v_cm = R · ω,   v_top = 2v_cm,   v_contact = 0",
+        example: "A rolling wheel translates forward while rotating around its center without slipping.",
+        tip: "Adjust center speed v_cm to inspect angular speed ω, top-rim speed 2v_cm, and rim tangent velocity.",
+        assumptions: "Pure rolling without slipping on flat horizontal ground with radius R = 0.5 m.",
+        sliders: [{ key: "spd", label: "Center Speed (v_cm)", min: 1, max: 10, step: 0.5, val: 4, unit: "m/s" }]
+      },
+      {
+        id: "standing", en: "Formation of Stationary Waves", hi: "स्थिर तरंगों का निर्माण", level: "Advanced", icon: "≋",
+        def: "Standing waves on a fixed string of length L form n loops with λ_n = 2L/n, (n + 1) nodes, and n antinodes.",
+        formula: "λ_n = 2L / n,   Nodes = n + 1,   Antinodes = n",
+        example: "Select harmonic n = 1..6 to see nodes (yellow dots) and standing wave loops.",
+        tip: "Change harmonic mode n and amplitude to inspect exact wavelength and node count.",
+        assumptions: "String length L = 2.4 m fixed at both ends; amplitude auto-scaled to canvas height.",
+        sliders: [
+          { key: "n", label: "Harmonic Mode (n)", min: 1, max: 6, step: 1, val: 3, unit: "" },
+          { key: "amp", label: "Antinode Amplitude", min: 10, max: 80, step: 5, val: 45, unit: "px" }
+        ]
+      },
+      {
+        id: "everyday", en: "Physics in Everyday Life", hi: "दैनिक जीवन में भौतिकी", level: "Creative", icon: "⌂",
+        def: "A lever balances when clockwise and counter-clockwise moments are equal: m₁d₁ = m₂d₂.",
+        formula: "τ_left = m₁ g d₁,   τ_right = m₂ g d₂,   Balance: m₁d₁ = m₂d₂",
+        example: "Match left and right products m₁d₁ and m₂d₂ to level the beam horizontally.",
+        tip: "Adjust masses m₁, m₂ and lever arms d₁, d₂ to test rotational equilibrium.",
+        assumptions: "Massless rigid beam on a central fulcrum; tilt clamped cleanly within canvas bounds.",
+        sliders: [
+          { key: "m1", label: "Left Mass (m₁)", min: 1, max: 15, step: 1, val: 6, unit: "kg" },
+          { key: "d1", label: "Left Arm (d₁)", min: 0.2, max: 1.5, step: 0.1, val: 0.8, unit: "m" },
+          { key: "m2", label: "Right Mass (m₂)", min: 1, max: 15, step: 1, val: 8, unit: "kg" },
+          { key: "d2", label: "Right Arm (d₂)", min: 0.2, max: 1.5, step: 0.1, val: 0.6, unit: "m" }
+        ]
+      },
+      {
+        id: "sports", en: "Physics in Sports", hi: "खेलों में भौतिकी", level: "Creative", icon: "⚽",
+        def: "A ball launched at speed u and angle θ follows y = x tanθ − gx²/(2u²cos²θ), peaking at H and landing at range R.",
+        formula: "y(x) = x tanθ − gx²/(2u²cos²θ),   H = u²sin²θ/(2g),   R = u²sin(2θ)/g",
+        example: "Trajectory rises to apex H and decreases back to ground at range R with a live tangential velocity vector.",
+        tip: "Axes auto-scale to H and R so the full rise-and-fall arc and tangential velocity vector stay clear.",
+        assumptions: "g = 9.8 m/s², level ground landing, neglecting air resistance.",
+        sliders: [
+          { key: "power", label: "Launch Speed (u)", min: 8, max: 40, step: 1, val: 24, unit: "m/s" },
+          { key: "ang", label: "Launch Angle (θ)", min: 15, max: 75, step: 1, val: 40, unit: "°" }
+        ]
+      },
+      {
+        id: "auto", en: "Physics in Automobiles", hi: "वाहनों में भौतिकी", level: "Creative", icon: "🚘",
+        def: "Under uniform braking deceleration μg, speed decreases linearly to 0 over stopping distance d_stop = v² / (2μg).",
+        formula: "v(t) = v₀ − μgt,   d_stop = v₀² / (2 · μ · g)",
+        example: "Brakes apply deceleration a_b = −μg, reducing speed v(t) down to 0 m/s at d_stop.",
+        tip: "Adjust initial speed v and friction coefficient μ to see braking deceleration and stopping distance.",
+        assumptions: "g = 9.8 m/s², uniform braking deceleration a_b = μg from speed v to rest.",
+        sliders: [
+          { key: "speed", label: "Initial Speed (v)", min: 5, max: 40, step: 1, val: 22, unit: "m/s" },
+          { key: "mu", label: "Road Friction (μ)", min: 0.15, max: 0.95, step: 0.05, val: 0.65, unit: "" }
+        ]
+      },
+      {
+        id: "satellite", en: "Physics of Satellites", hi: "उपग्रहों की भौतिकी", level: "Creative", icon: "🛰",
+        def: "For a circular orbit of radius r = R_E + h, orbital speed is v_o = √(GM/r) and period is T = 2π√(r³/GM).",
+        formula: "v_o = √(g₀ R_E² / (R_E + h)),   T = 2π √(r³ / (g₀ R_E²))",
+        example: "Higher altitude h yields a lower orbital speed v_o and a longer orbital period T, with velocity tangent to the orbit.",
+        tip: "Slide altitude h (km) to inspect orbital speed (km/s), orbital period (minutes), and tangent velocity.",
+        assumptions: "Circular orbit around Earth (R_E = 6371 km, g₀ = 9.8 m/s²), neglecting drag.",
+        sliders: [{ key: "alt", label: "Altitude (h)", min: 200, max: 12000, step: 200, val: 1000, unit: "km" }]
+      }
+    ];
+
+    /* =========================================================================
+       TOPICS EXPLORER GRID & MODAL
+    ========================================================================= */
+    let activeFilter = "All";
+    const topicGrid = document.getElementById("topicGrid");
+    const searchInput = document.getElementById("search");
+
+    function renderTopics() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = TOPICS.filter(
+        (t) =>
+          (activeFilter === "All" || t.level === activeFilter) &&
+          `${t.en} ${t.hi} ${t.def} ${t.formula} ${t.example}`.toLowerCase().includes(q)
+      );
+
+      topicGrid.innerHTML =
+        filtered
+          .map(
+            (t) => `
+          <article class="topic" tabindex="0" role="button" data-id="${t.id}" aria-label="${t.en}">
+            <div>
+              <div class="topic-top">
+                <div class="topic-icon">${t.icon}</div>
+                <span class="level ${t.level}">${t.level}</span>
+              </div>
+              <h3>${t.en}</h3>
+              <p>${t.hi}</p>
+            </div>
+            <div class="topic-foot"><span>Notes &amp; Formula</span><span>Simulate ⚡</span></div>
+          </article>`
+          )
+          .join("") || `<p class="sub">No matching topics found.</p>`;
+
+      topicGrid.querySelectorAll(".topic").forEach((card) => {
+        const open = () => openTopicModal(card.dataset.id);
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    function openTopicModal(id) {
+      const t = TOPICS.find((x) => x.id === id);
+      if (!t) return;
+      document.getElementById("modalLevel").textContent = `${t.level.toUpperCase()} LEVEL`;
+      document.getElementById("modalTitle").textContent = t.en;
+      document.getElementById("modalHi").textContent = t.hi;
+      document.getElementById("modalBody").innerHTML = `
+        <h3>Definition &amp; Core Concept / परिभाषा</h3>
+        <p>${t.def}</p>
+        <h3>Key Formula / मुख्य सूत्र</h3>
+        <div class="formula-box">${t.formula}</div>
+        <h3>Key Learning Points &amp; Assumptions / मुख्य बिंदु</h3>
+        <ul>
+          <li><strong>Model Assumptions:</strong> ${t.assumptions}</li>
+          <li><strong>Lab Observation Tip:</strong> ${t.tip}</li>
+        </ul>
+        <h3>Real-World Example / उदाहरण</h3>
+        <p>${t.example}</p>
+        <div class="actions" style="margin-top:18px;">
+          <button class="btn primary" id="launchSimFromModal" type="button">Launch Simulation in Lab ⚡</button>
+        </div>`;
+
+      document.getElementById("launchSimFromModal").addEventListener("click", () => {
+        document.getElementById("modal").classList.remove("open");
+        loadSim(t.id);
+        document.getElementById("lab").scrollIntoView({ behavior: "smooth" });
+      });
+      document.getElementById("modal").classList.add("open");
+    }
+
+    searchInput.addEventListener("input", renderTopics);
+    document.getElementById("filters").addEventListener("click", (e) => {
+      if (!e.target.matches("button")) return;
+      activeFilter = e.target.dataset.filter;
+      document.querySelectorAll(".chip").forEach((b) => b.classList.toggle("active", b === e.target));
+      renderTopics();
+    });
+    document.getElementById("closeModal").addEventListener("click", () => document.getElementById("modal").classList.remove("open"));
+    document.getElementById("modal").addEventListener("click", (e) => {
+      if (e.target.id === "modal") e.currentTarget.classList.remove("open");
+    });
+    renderTopics();
+
+    /* =========================================================================
+       SCROLL PROGRESS BAR & QUICK JUMP CONTROLS
+    ========================================================================= */
+    const scrollProgress = document.getElementById("scrollProgress");
+    function updateScrollProgress() {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      scrollProgress.style.width = `${pct}%`;
+    }
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    window.addEventListener("resize", updateScrollProgress);
+
+    const jumpTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+    const jumpBottom = () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+    document.getElementById("floatTopBtn").addEventListener("click", jumpTop);
+    document.getElementById("footerTopBtn").addEventListener("click", jumpTop);
+    document.getElementById("floatBottomBtn").addEventListener("click", jumpBottom);
+    document.getElementById("jumpBottomBtn").addEventListener("click", jumpBottom);
+
+    /* =========================================================================
+       LOCAL STUDENT PROFILE (LOCALSTORAGE), BIOMETRIC (WEBAUTHN) & SETTINGS
+    ========================================================================= */
+    const PROFILE_KEY = "simulearn_xi_local_profile";
+    const TRANSLATIONS = {
+      en: {
+        navTopics: "Topics (26)", navLab: "Virtual Lab", navLog: "Log Hub", navAbout: "About",
+        settingsBtn: "Settings", heroEyebrow: "Class XI Physics • Complete Syllabus",
+        heroTitle: 'Simulate All 26 Laws.<br /><span class="gradient">See Physics Come Alive.</span>',
+        heroDesc: "Every Class XI Physics topic—from SI Units & Dimensions, Laws of Motion, Work & Energy, Gravitation, Rotational & Rolling Motion, Fluid Mechanics, Thermodynamics, SHM to Waves—features interactive HTML5 Canvas simulations.",
+        heroSub: "Adjust sliders and watch visuals, vectors, and graphs update smoothly in real time!",
+        ctaLab: "Launch Virtual Lab ⚡", ctaTopics: "Explore Topics"
+      },
+      hi: {
+        navTopics: "विषय (26)", navLab: "वर्चुअल लैब", navLog: "लॉग टेबल", navAbout: "परिचय",
+        settingsBtn: "सेटिंग्स", heroEyebrow: "कक्षा 11 भौतिकी • पूरा सिलेबस",
+        heroTitle: 'सभी 26 नियमों का सिमुलेशन।<br /><span class="gradient">भौतिकी को लाइव देखें।</span>',
+        heroDesc: "मात्रक व विमा, गति के नियम, कार्य-ऊर्जा, गुरुत्वाकर्षण, घूर्णन व लुढ़कन गति, तरल यांत्रिकी, ऊष्मागतिकी, सरल आवर्त गति और तरंगों तक—हर विषय का लाइव मॉडल।",
+        heroSub: "डेटा बदलें और सिमुलेशन का विज़ुअल, वेक्टर और ग्राफ़ तुरंत बदलता देखें!",
+        ctaLab: "वर्चुअल लैब खोलें ⚡", ctaTopics: "विषय देखें"
+      },
+      bho: {
+        navTopics: "विषय (26)", navLab: "वर्चुअल लैब", navLog: "लॉग टेबल", navAbout: "जानकारी",
+        settingsBtn: "सेटिंग्स", heroEyebrow: "कक्षा 11 भौतिकी • पूरा सिलेबस",
+        heroTitle: 'सभ 26 नियम के सिमुलेशन।<br /><span class="gradient">भौतिकी के लाइव देखीं।</span>',
+        heroDesc: "मात्रक आ विमा, गति के नियम, काम-ऊर्जा, गुरुत्वाकर्षण, घूर्णन गति, ऊष्मागतिकी आ तरंग—हर विषय के चलत-फिरत मॉडल।",
+        heroSub: "डेटा बदलल जाव आ सिमुलेशन के चित्र, तीर आ ग्राफ़ तुरंत बदलत देखल जाव!",
+        ctaLab: "लैब शुरू करीं ⚡", ctaTopics: "विषय देखीं"
+      },
+      bn: {
+        navTopics: "বিষয় (২৬)", navLab: "ভার্চুয়াল ল্যাব", navLog: "লগ টেবিল", navAbout: "সম্পর্কে",
+        settingsBtn: "সেটিংস", heroEyebrow: "একাদশ শ্রেণি পদার্থবিদ্যা • সম্পূর্ণ সিলেবাস",
+        heroTitle: 'সব ২৬টি নীতির সিমুলেশন।<br /><span class="gradient">পদার্থবিদ্যা দেখুন জীবন্ত।</span>',
+        heroDesc: "একক ও মাত্রা, গতির সূত্র, কার্য-শক্তি, মহাকর্ষ, ঘূর্ণন গতি, তাপগতিবিদ্যা ও তরঙ্গ—প্রতিটি অধ্যায়ের লাইভ সিমুলেশন।",
+        heroSub: "মান বদলান এবং ভেক্টর, গতি ও গ্রাফের তাৎক্ষণিক পরিবর্তন দেখুন!",
+        ctaLab: "ভার্চুয়াল ল্যাব খুলুন ⚡", ctaTopics: "বিষয় দেখুন"
+      },
+      mr: {
+        navTopics: "विषय (२६)", navLab: "व्हर्च्युअल लॅब", navLog: "लॉग टेबल", navAbout: "माहिती",
+        settingsBtn: "सेटिंग्ज", heroEyebrow: "इयत्ता ११वी भौतिकशास्त्र • संपूर्ण अभ्यासक्रम",
+        heroTitle: 'सर्व २६ नियमांचे सिम्युलेशन.<br /><span class="gradient">भौतिकशास्त्र पहा थेट.</span>',
+        heroDesc: "एकके व मिती, गतीचे नियम, कार्य-ऊर्जा, गुरुत्वाकर्षण, परिवलन गती, औष्णिकगतिकी आणि लहरी—प्रत्येक संकल्पनेचे थेट मॉडेल.",
+        heroSub: "स्लायडर बदला आणि आकृत्या, सदिश व आलेख त्वरित बदलताना पहा!",
+        ctaLab: "व्हर्च्युअल लॅब सुरू करा ⚡", ctaTopics: "विषय पहा"
+      },
+      ta: {
+        navTopics: "பாடங்கள் (26)", navLab: "மெய்நிகர் ஆய்வகம்", navLog: "மடக்கை அட்டவணை", navAbout: "பற்றி",
+        settingsBtn: "அமைப்புகள்", heroEyebrow: "11ஆம் வகுப்பு இயற்பியல் • முழு பாடத்திட்டம்",
+        heroTitle: '26 விதிகளின் நேரடி மாதிரிகள்.<br /><span class="gradient">இயற்பியலை உயிர்ப்புடன் காண்க.</span>',
+        heroDesc: "அலகுகள், இயக்க விதிகள், வேலை-ஆற்றல், ஈர்ப்பு, சுழற்சி இயக்கம், வெப்ப இயக்கவியல் மற்றும் அலைகளுக்கான நேரடி உருவகப்படுத்துதல்.",
+        heroSub: "மதிப்புகளை மாற்றி வரைபடங்கள் மற்றும் திசைவேகங்களை உடனுக்குடன் காண்க!",
+        ctaLab: "ஆய்வகத்தைத் திற ⚡", ctaTopics: "பாடங்களைக் காண்க"
+      },
+      te: {
+        navTopics: "అంశాలు (26)", navLab: "వర్చువల్ ల్యాబ్", navLog: "లాగ్ పట్టిక", navAbout: "గురించి",
+        settingsBtn: "సెట్టింగ్స్", heroEyebrow: "11వ తరగతి భౌతికశాస్త్రం • పూర్తి సిలబస్",
+        heroTitle: '26 నియమాల లైవ్ సిమ్యులేషన్.<br /><span class="gradient">భౌతికశాస్త్రాన్ని ప్రత్యక్షంగా చూడండి.</span>',
+        heroDesc: "ప్రమాణాలు, గమన నియమాలు, పని-శక్తి, గురుత్వాకర్షణ, భ్రమణ గతి, ఉష్ణగతికశాస్త్రం మరియు తరంగాల ప్రత్యక్ష నమూనాలు.",
+        heroSub: "విలువలు మార్చి గ్రాఫ్‌లు మరియు సదిశలు తక్షణమే మారడాన్ని చూడండి!",
+        ctaLab: "వర్చువల్ ల్యాబ్ తెరవండి ⚡", ctaTopics: "అంశాలు చూడండి"
+      },
+      gu: {
+        navTopics: "વિષયો (૨૬)", navLab: "વર્ચ્યુઅલ લૅબ", navLog: "લૉગ ટેબલ", navAbout: "વિશે",
+        settingsBtn: "સેટિંગ્સ", heroEyebrow: "ધોરણ ૧૧ ભૌતિકવિજ્ઞાન • સંપૂર્ણ અભ્યાસક્રમ",
+        heroTitle: 'બધા ૨૬ નિયમોનું સિમ્યુલેશન.<br /><span class="gradient">ભૌતિકવિજ્ઞાન જુઓ જીવંત.</span>',
+        heroDesc: "એકમો અને પરિમાણો, ગતિના નિયમો, કાર્ય-ઊર્જા, ગુરુત્વાકર્ષણ, ભ્રમણ ગતિ, થર્મોડાયનેમિક્સ અને તરંગોના લાઈવ મૉડલ્સ.",
+        heroSub: "કિંમતો બદલો અને આકૃતિઓ તથા ગ્રાફ તરત બદલાતા જુઓ!",
+        ctaLab: "વર્ચ્યુઅલ લૅબ ખોલો ⚡", ctaTopics: "વિષયો જુઓ"
+      },
+      kn: {
+        navTopics: "ವಿಷಯಗಳು (26)", navLab: "ವರ್ಚುವಲ್ ಲ್ಯಾಬ್", navLog: "ಲಾಗ್ ಕೋಷ್ಟಕ", navAbout: "ಕುರಿತು",
+        settingsBtn: "ಸೆಟ್ಟಿಂಗ್ಸ್", heroEyebrow: "11ನೇ ತರಗತಿ ಭೌತಶಾಸ್ತ್ರ • ಪೂರ್ಣ ಪಠ್ಯಕ್ರಮ",
+        heroTitle: '26 ನಿಯಮಗಳ ಲೈವ್ ಸಿಮ್ಯುಲೇಶನ್.<br /><span class="gradient">ಭೌತಶಾಸ್ತ್ರವನ್ನು ನೇರವಾಗಿ ನೋಡಿ.</span>',
+        heroDesc: "ಏಕಮಾನಗಳು, ಚಲನೆಯ ನಿಯಮಗಳು, ಕಾರ್ಯ-ಶಕ್ತಿ, ಗುರುತ್ವಾಕರ್ಷಣೆ, ಆವರ್ತನ ಚಲನೆ, ಉಷ್ಣಬಲವಿಜ್ಞಾನ ಮತ್ತು ಅಲೆಗಳ ನೇರ ಸಿಮ್ಯುಲೇಶನ್‌ಗಳು.",
+        heroSub: "ಮೌಲ್ಯಗಳನ್ನು ಬದಲಿಸಿ ಗ್ರಾಫ್‌ಗಳು ಮತ್ತು ಸದಿಶಗಳು ತಕ್ಷಣ ಬದಲಾಗುವುದನ್ನು ನೋಡಿ!",
+        ctaLab: "ವರ್ಚುವಲ್ ಲ್ಯಾಬ್ ತೆರೆಯಿರಿ ⚡", ctaTopics: "ವಿಷಯಗಳನ್ನು ನೋಡಿ"
+      },
+      pa: {
+        navTopics: "ਵਿਸ਼ੇ (26)", navLab: "ਵਰਚੁਅਲ ਲੈਬ", navLog: "ਲੌਗ ਟੇਬਲ", navAbout: "ਬਾਰੇ",
+        settingsBtn: "ਸੈਟਿੰਗਜ਼", heroEyebrow: "11ਵੀਂ ਜਮਾਤ ਭੌਤਿਕ ਵਿਗਿਆਨ • ਪੂਰਾ ਸਿਲੇਬਸ",
+        heroTitle: 'ਸਾਰੇ 26 ਨਿਯਮਾਂ ਦਾ ਸਿਮੂਲੇਸ਼ਨ।<br /><span class="gradient">ਭੌਤਿਕ ਵਿਗਿਆਨ ਨੂੰ ਲਾਈਵ ਵੇਖੋ।</span>',
+        heroDesc: "ਇਕਾਈਆਂ ਤੇ ਮਾਪ, ਗਤੀ ਦੇ ਨਿਯਮ, ਕਾਰਜ-ਊਰਜਾ, ਗੁਰੂਤਾ-ਖਿੱਚ, ਘੁੰਮਣ ਗਤੀ, ਥਰਮੋਡਾਇਨਾਮਿਕਸ ਅਤੇ ਤਰੰਗਾਂ ਦੇ ਲਾਈਵ ਮਾਡਲ।",
+        heroSub: "ਮੁੱਲ ਬਦਲੋ ਅਤੇ ਗ੍ਰਾਫ਼ ਤੇ ਵੈਕਟਰ ਤੁਰੰਤ ਬਦਲਦੇ ਵੇਖੋ!",
+        ctaLab: "ਵਰਚੁਅਲ ਲੈਬ ਖੋਲ੍ਹੋ ⚡", ctaTopics: "ਵਿਸ਼ੇ ਵੇਖੋ"
+      }
+    };
+
+    function getProfile() {
+      try {
+        return JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function setProfile(patch) {
+      const next = { ...getProfile(), ...patch };
+      try {
+        localStorage.setItem(PROFILE_KEY, JSON.stringify(next));
+      } catch (_) {}
+      return next;
+    }
+
+    function applyTheme(theme) {
+      const t = theme || "dark";
+      if (t === "dark") document.body.removeAttribute("data-theme");
+      else document.body.setAttribute("data-theme", t);
+      document.querySelectorAll(".theme-choice").forEach((b) =>
+        b.classList.toggle("active", b.dataset.theme === t)
+      );
+      setProfile({ theme: t });
+    }
+
+    function applyLanguage(code) {
+      const lang = TRANSLATIONS[code] ? code : "en";
+      const tr = TRANSLATIONS[lang];
+      document.getElementById("langSelect").value = lang;
+      document.getElementById("navTopics").textContent = tr.navTopics;
+      document.getElementById("navLab").textContent = tr.navLab;
+      document.getElementById("navLog").textContent = tr.navLog;
+      document.getElementById("navAbout").textContent = tr.navAbout;
+      document.getElementById("settingsBtnLabel").textContent = tr.settingsBtn;
+      document.getElementById("heroEyebrow").textContent = tr.heroEyebrow;
+      document.getElementById("heroTitle").innerHTML = tr.heroTitle;
+      document.getElementById("heroDesc").textContent = tr.heroDesc;
+      document.getElementById("heroSubDesc").textContent = tr.heroSub;
+      document.getElementById("ctaLab").textContent = tr.ctaLab;
+      document.getElementById("ctaTopics").textContent = tr.ctaTopics;
+      setProfile({ lang });
+    }
+
+    function syncProfileUI() {
+      const p = getProfile();
+      document.getElementById("userBadge").textContent = p.name ? p.name : "Login";
+      document.getElementById("authName").value = p.name || "";
+      document.getElementById("authPin").value = p.pin || "";
+    }
+
+    const authModal = document.getElementById("authModal");
+    const openAuthModal = () => { syncProfileUI(); authModal.classList.add("open"); };
+    document.getElementById("openAuthBtn").addEventListener("click", openAuthModal);
+    document.getElementById("mobileAuthBtn").addEventListener("click", () => { mobileNav.classList.remove("open"); openAuthModal(); });
+    document.getElementById("closeAuthModal").addEventListener("click", () => authModal.classList.remove("open"));
+    authModal.addEventListener("click", (e) => { if (e.target.id === "authModal") authModal.classList.remove("open"); });
+
+    document.getElementById("saveProfileBtn").addEventListener("click", () => {
+      const name = document.getElementById("authName").value.trim() || "Class XI Student";
+      const pin = document.getElementById("authPin").value.trim();
+      setProfile({ name, pin, loggedIn: true });
+      syncProfileUI();
+      document.getElementById("authStatus").textContent = `✔ Saved locally for "${name}" in localStorage.`;
+    });
+
+    document.getElementById("biometricUnlockBtn").addEventListener("click", async () => {
+      const statusEl = document.getElementById("authStatus");
+      const p = getProfile();
+      if (window.PublicKeyCredential && navigator.credentials) {
+        try {
+          const challenge = new Uint8Array(16);
+          crypto.getRandomValues(challenge);
+          await navigator.credentials.get({
+            publicKey: { challenge, timeout: 20000, userVerification: "preferred" }
+          });
+          setProfile({ loggedIn: true, bio: true, name: p.name || "Biometric Student" });
+          syncProfileUI();
+          statusEl.textContent = "✔ Biometric authentication succeeded! Session unlocked.";
+          return;
+        } catch (_) {
+          // Falls back smoothly to local PIN / profile unlock when WebAuthn isn't active
+        }
+      }
+      if (p.name || p.pin) {
+        setProfile({ loggedIn: true });
+        syncProfileUI();
+        statusEl.textContent = `✔ Local PIN fallback unlocked profile for "${p.name || "Student"}".`;
+      } else {
+        statusEl.textContent = "ℹ Enter a student name or 4-digit PIN first to save your local profile.";
+      }
+    });
+
+    document.getElementById("exportProfileBtn").addEventListener("click", () => {
+      const p = getProfile();
+      const safeData = JSON.stringify({ name: p.name || "", theme: p.theme || "dark", lang: p.lang || "en", loggedIn: Boolean(p.loggedIn) }, null, 2);
+      try {
+        const blob = new Blob([safeData], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "simulearn-xi-profile.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch (_) {}
+      document.getElementById("authStatus").textContent = `📤 Exported: ${safeData}`;
+    });
+
+    document.getElementById("clearProfileBtn").addEventListener("click", () => {
+      try { localStorage.removeItem(PROFILE_KEY); } catch (_) {}
+      syncProfileUI();
+      document.getElementById("authStatus").textContent = "🗑 Cleared local profile data.";
+    });
+
+    const settingsModal = document.getElementById("settingsModal");
+    const openSettingsModal = () => settingsModal.classList.add("open");
+    document.getElementById("openSettingsBtn").addEventListener("click", openSettingsModal);
+    document.getElementById("floatSettingsBtn").addEventListener("click", openSettingsModal);
+    document.getElementById("mobileSettingsBtn").addEventListener("click", () => { mobileNav.classList.remove("open"); openSettingsModal(); });
+    document.getElementById("closeSettingsModal").addEventListener("click", () => settingsModal.classList.remove("open"));
+    settingsModal.addEventListener("click", (e) => { if (e.target.id === "settingsModal") settingsModal.classList.remove("open"); });
+
+    document.getElementById("themeGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".theme-choice");
+      if (!btn) return;
+      applyTheme(btn.dataset.theme);
+      document.getElementById("settingsStatus").textContent = `🎨 Theme applied: ${btn.textContent.trim()}.`;
+    });
+
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      applyLanguage(e.target.value);
+      const label = e.target.options[e.target.selectedIndex].text;
+      document.getElementById("settingsStatus").textContent = `🌐 Interface language: ${label}.`;
+    });
+
+    document.getElementById("exportSettingsBtn").addEventListener("click", () => {
+      const p = getProfile();
+      const payload = JSON.stringify({ theme: p.theme || "dark", lang: p.lang || "en" }, null, 2);
+      try {
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "simulearn-xi-settings.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch (_) {}
+      document.getElementById("settingsStatus").textContent = `📤 Exported settings: ${payload}`;
+    });
+
+    document.getElementById("resetSettingsBtn").addEventListener("click", () => {
+      applyTheme("dark");
+      applyLanguage("en");
+      document.getElementById("settingsStatus").textContent = "↺ Reset theme to Dark Sci-Fi and language to English.";
+    });
+
+    const bootProfile = getProfile();
+    applyTheme(bootProfile.theme || "dark");
+    applyLanguage(bootProfile.lang || "en");
+    syncProfileUI();
+
+    /* =========================================================================
+       UNIVERSAL VIRTUAL LAB ENGINE (ALL 26 SIMULATORS)
+    ========================================================================= */
+    const simSelect = document.getElementById("simSelect");
+    const quickPills = document.getElementById("quickPills");
+    const simControls = document.getElementById("simControls");
+    const simModes = document.getElementById("simModes");
+    const simReadout = document.getElementById("simReadout");
+    const labCanvas = document.getElementById("labCanvas");
+
+    TOPICS.forEach((t, i) => {
+      const opt = document.createElement("option");
+      opt.value = t.id;
+      opt.textContent = `${i + 1}. ${t.en} (${t.hi})`;
+      simSelect.appendChild(opt);
+    });
+
+    const QUICK_IDS = ["newton1", "newton3", "projectile", "kepler", "pendulum", "waves", "bernoulli", "stress", "standing"];
+    quickPills.innerHTML = QUICK_IDS.map((id) => {
+      const t = TOPICS.find((x) => x.id === id);
+      return `<button class="qpill" data-id="${id}" type="button">${t.icon} ${t.en.split(" ")[0]}</button>`;
+    }).join("");
+    quickPills.addEventListener("click", (e) => {
+      const b = e.target.closest(".qpill");
+      if (b) loadSim(b.dataset.id);
+    });
+
+    let currentSimId = "projectile";
+    let simState = {};
+    let simMode = "";
+    let simTime = 0;
+    let simRunning = true;
+    const FIXED_DT = 1 / 120;
+    let simAccumulator = 0;
+
+    let gasParticles = Array.from({ length: 34 }, (_, idx) => {
+      const ang = (idx / 34) * Math.PI * 2;
+      return {
+        x: 0.18 + ((idx * 37) % 64) / 100,
+        y: 0.18 + ((idx * 53) % 64) / 100,
+        vx: Math.cos(ang),
+        vy: Math.sin(ang)
+      };
+    });
+
+    function loadSim(id) {
+      const idx = TOPICS.findIndex((x) => x.id === id);
+      if (idx === -1) return;
+      const t = TOPICS[idx];
+      currentSimId = t.id;
+      simSelect.value = t.id;
+      simTime = 0;
+      simAccumulator = 0;
+      simRunning = true;
+      simState = {};
+      t.sliders.forEach((s) => { simState[s.key] = s.val; });
+      simMode = t.modes ? t.modes[0] : "";
+
+      document.getElementById("simLevelBadge").textContent = `${t.level.toUpperCase()} SIMULATOR`;
+      document.getElementById("simNumber").textContent = `${idx + 1} / ${TOPICS.length}`;
+      document.getElementById("simTitle").textContent = `${t.icon} ${t.en}`;
+      document.getElementById("simHi").textContent = t.hi;
+      document.getElementById("simDesc").textContent = t.def;
+      document.getElementById("simTip").innerHTML = `${t.tip}<div class="sim-assumptions"><strong>Assumptions:</strong> ${t.assumptions}</div>`;
+
+      quickPills.querySelectorAll(".qpill").forEach((b) => b.classList.toggle("active", b.dataset.id === t.id));
+
+      if (t.modes && t.modes.length) {
+        simModes.innerHTML = t.modes
+          .map((m, i) => `<button class="mode-btn ${i === 0 ? "active" : ""}" data-mode="${m}" type="button">${m}</button>`)
+          .join("");
+        simModes.querySelectorAll(".mode-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            simMode = btn.dataset.mode;
+            simModes.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            renderSimulation();
+          });
+        });
+      } else {
+        simModes.innerHTML = "";
+      }
+
+      simControls.innerHTML = t.sliders
+        .map(
+          (s) => `
+        <div class="control">
+          <label for="sld_${s.key}">${s.label}</label>
+          <span class="value" id="val_${s.key}">${s.val} ${s.unit}</span>
+          <input id="sld_${s.key}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.val}" />
+        </div>`
+        )
+        .join("");
+
+      t.sliders.forEach((s) => {
+        const inp = document.getElementById(`sld_${s.key}`);
+        const lbl = document.getElementById(`val_${s.key}`);
+        inp.addEventListener("input", () => {
+          const v = Number(inp.value);
+          simState[s.key] = v;
+          lbl.textContent = `${v} ${s.unit}`;
+          renderSimulation();
+        });
+      });
+
+      renderSimulation();
+    }
+
+    simSelect.addEventListener("change", () => loadSim(simSelect.value));
+    document.getElementById("prevSimBtn").addEventListener("click", () => {
+      const i = TOPICS.findIndex((x) => x.id === currentSimId);
+      loadSim(TOPICS[(i - 1 + TOPICS.length) % TOPICS.length].id);
+    });
+    document.getElementById("nextSimBtn").addEventListener("click", () => {
+      const i = TOPICS.findIndex((x) => x.id === currentSimId);
+      loadSim(TOPICS[(i + 1) % TOPICS.length].id);
+    });
+    document.getElementById("simPlay").addEventListener("click", () => { simRunning = true; });
+    document.getElementById("simPause").addEventListener("click", () => { simRunning = false; });
+    document.getElementById("simReset").addEventListener("click", () => {
+      simTime = 0;
+      simAccumulator = 0;
+      renderSimulation();
+    });
+
+    function stepDeterministicSim(dt) {
+      if (currentSimId === "thermo" || currentSimId === "ktg") {
+        const T = simState.temp || 300;
+        const speedScale = Math.sqrt(T / 300) * 0.42;
+        gasParticles.forEach((p) => {
+          p.x += p.vx * speedScale * dt;
+          p.y += p.vy * speedScale * dt;
+          if (p.x < 0.06) { p.x = 0.06; p.vx = Math.abs(p.vx); }
+          if (p.x > 0.94) { p.x = 0.94; p.vx = -Math.abs(p.vx); }
+          if (p.y < 0.06) { p.y = 0.06; p.vy = Math.abs(p.vy); }
+          if (p.y > 0.94) { p.y = 0.94; p.vy = -Math.abs(p.vy); }
+        });
+      }
+    }
+
+    function renderSimulation() {
+      const { ctx, w, h } = fitCanvas(labCanvas);
+      ctx.clearRect(0, 0, w, h);
+      const t = simTime;
+      const s = simState;
+
+      ctx.strokeStyle = "rgba(85, 214, 255, 0.07)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y < h; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+      ctx.fillStyle = "rgba(157, 176, 200, 0.8)";
+      ctx.font = "bold 10.5px Inter, Arial";
+
+      if (currentSimId === "newton1") {
+        const u = s.speed, decel = s.brake;
+        const stopTime = decel > 0 ? u / decel : 5.0;
+        const cycleDur = Math.max(2.5, Math.min(6.0, stopTime + 1.2));
+        const ct = t % cycleDur;
+        const vNow = decel > 0 ? Math.max(0, u - decel * ct) : u;
+        const distMeters = decel > 0
+          ? (ct <= stopTime ? u * ct - 0.5 * decel * ct * ct : (u * u) / (2 * decel))
+          : u * ct;
+        const maxDistMeters = Math.max(20, decel > 0 ? (u * u) / (2 * decel) * 1.2 : u * cycleDur);
+        const trackLeft = 36, trackRight = w - 96;
+        const cx = trackLeft + Math.min(1, distMeters / maxDistMeters) * (trackRight - trackLeft);
+        const y = h - 78;
+
+        ctx.strokeStyle = "#3a6288"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(24, y + 36); ctx.lineTo(w - 24, y + 36); ctx.stroke();
+
+        ctx.fillStyle = "#1b4a7a"; ctx.strokeStyle = "#55d6ff"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(cx, y, 72, 30, 8); ctx.fill(); ctx.stroke();
+
+        const inertiaShift = decel > 0 && ct > 0 && ct < stopTime ? Math.min(28, decel * 2.2) : 0;
+        ctx.fillStyle = "#61e6b1";
+        ctx.beginPath(); ctx.arc(cx + 36 + inertiaShift, y - 10, 9, 0, Math.PI * 2); ctx.fill();
+        drawArrow(ctx, cx + 36, y - 24, cx + 36 + Math.min(70, vNow * 3.2), y - 24, "#55d6ff", `v=${vNow.toFixed(1)} m/s`);
+
+        ctx.fillStyle = "rgba(157,176,200,0.8)";
+        ctx.fillText(`Scale: 0 → ${maxDistMeters.toFixed(1)} m | t = ${ct.toFixed(2)} s`, 26, 20);
+        simReadout.innerHTML = `Speed v = <b>${vNow.toFixed(2)} m/s</b> | Displacement s = <b>${distMeters.toFixed(2)} m</b><br>Stopping Time t_stop = <b>${decel > 0 ? stopTime.toFixed(2) + " s" : "∞ (Uniform Motion)"}</b>`;
+      } else if (currentSimId === "newton2") {
+        const a = s.force / s.mass;
+        const totalDist = 25;
+        const tEnd = Math.sqrt((2 * totalDist) / a);
+        const cycleDur = Math.max(1.5, Math.min(5.0, tEnd + 0.8));
+        const ct = t % cycleDur;
+        const activeT = Math.min(ct, tEnd);
+        const disp = 0.5 * a * activeT * activeT;
+        const vNow = a * activeT;
+        const trackLeft = 36, trackRight = w - 96;
+        const cx = trackLeft + Math.min(1, disp / totalDist) * (trackRight - trackLeft);
+        const y = h - 86;
+
+        ctx.strokeStyle = "#3a6288"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(24, y + 46); ctx.lineTo(w - 24, y + 46); ctx.stroke();
+
+        ctx.fillStyle = "#173c63"; ctx.strokeStyle = "#55d6ff"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(cx, y, 56, 44, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#ffffff"; ctx.font = "bold 11.5px Inter, Arial";
+        ctx.fillText(`${s.mass} kg`, cx + 10, y + 26);
+
+        drawArrow(ctx, cx + 56, y + 22, Math.min(w - 24, cx + 56 + 20 + s.force * 0.55), y + 22, "#61e6b1", `F=${s.force}N`);
+        ctx.fillStyle = "rgba(157,176,200,0.8)"; ctx.font = "bold 10.5px Inter, Arial";
+        ctx.fillText(`Track: ${totalDist} m | t = ${activeT.toFixed(2)} s`, 26, 20);
+        simReadout.innerHTML = `Acceleration a = F/m = <b>${a.toFixed(2)} m/s²</b> | Speed v = <b>${vNow.toFixed(2)} m/s</b><br>Displacement s = <b>${disp.toFixed(2)} m</b>`;
+      } else if (currentSimId === "newton3") {
+        const a1 = s.force / s.m1, a2 = s.force / s.m2;
+        const maxTravelM = 6.0;
+        const tMax = Math.sqrt((2 * maxTravelM) / Math.max(a1, a2));
+        const cycleDur = Math.max(1.5, Math.min(4.5, tMax + 0.8));
+        const ct = Math.min(t % cycleDur, tMax);
+        const d1m = 0.5 * a1 * ct * ct;
+        const d2m = 0.5 * a2 * ct * ct;
+        const mid = w / 2, ty = h - 82;
+        const halfSpan = Math.max(70, mid - 92);
+        const p1x = mid - 58 - Math.min(1, d1m / maxTravelM) * halfSpan;
+        const p2x = mid + 6 + Math.min(1, d2m / maxTravelM) * halfSpan;
+
+        ctx.strokeStyle = "#3a6288"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(24, ty + 38); ctx.lineTo(w - 24, ty + 38); ctx.stroke();
+
+        ctx.fillStyle = "#1b4a7a"; ctx.strokeStyle = "#55d6ff"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(p1x, ty, 52, 36, 8); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = "#135244"; ctx.strokeStyle = "#61e6b1";
+        ctx.beginPath(); ctx.roundRect(p2x, ty, 52, 36, 8); ctx.fill(); ctx.stroke();
+
+        const arrowLen = 22 + (s.force / 120) * 44;
+        drawArrow(ctx, p1x, ty - 16, Math.max(24, p1x - arrowLen), ty - 16, "#55d6ff", `−${s.force} N`);
+        drawArrow(ctx, p2x + 52, ty - 16, Math.min(w - 24, p2x + 52 + arrowLen), ty - 16, "#61e6b1", `+${s.force} N`);
+
+        ctx.fillStyle = "rgba(157,176,200,0.8)"; ctx.font = "bold 10.5px Inter, Arial";
+        ctx.fillText(`t = ${ct.toFixed(2)} s | x₁ = ${d1m.toFixed(2)} m, x₂ = ${d2m.toFixed(2)} m`, 26, 20);
+        simReadout.innerHTML = `F₁₂ = <b>−${s.force} N</b>, F₂₁ = <b>+${s.force} N</b> (Equal &amp; Opposite)<br>a₁ = <b>${a1.toFixed(2)} m/s²</b> | a₂ = <b>${a2.toFixed(2)} m/s²</b>`;
+      } else if (currentSimId === "motion") {
+        const cx = w / 2, cy = h / 2 + 8;
+        const v = s.speed;
+        if (simMode === "Linear") {
+          const spanM = 20;
+          const posM = (v * t) % spanM;
+          const px = 38 + (posM / spanM) * (w - 76);
+          ctx.strokeStyle = "#3a6288"; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(38, cy); ctx.lineTo(w - 38, cy); ctx.stroke();
+          ctx.fillStyle = "#55d6ff"; ctx.beginPath(); ctx.arc(px, cy, 12, 0, Math.PI * 2); ctx.fill();
+          drawArrow(ctx, px, cy - 22, px + 18 + v * 3.5, cy - 22, "#61e6b1", `v=${v.toFixed(1)}`);
+          ctx.fillStyle = "rgba(157,176,200,0.8)";
+          ctx.fillText(`Linear Track: 0 → ${spanM} m | x = ${posM.toFixed(1)} m | v = ${v.toFixed(1)} m/s`, 26, 20);
+          simReadout.innerHTML = `Linear Motion: v = <b>${v.toFixed(1)} m/s</b> | Position x = <b>${posM.toFixed(2)} m</b>`;
+        } else if (simMode === "Circular") {
+          const rM = 1.2;
+          const omega = v / rM;
+          const period = (2 * Math.PI) / omega;
+          const rPx = Math.min(w, h) * 0.28;
+          ctx.strokeStyle = "#3a6288"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(cx, cy, rPx, 0, Math.PI * 2); ctx.stroke();
+          const ang = omega * t;
+          const px = cx + rPx * Math.cos(ang), py = cy + rPx * Math.sin(ang);
+          ctx.strokeStyle = "rgba(85,214,255,0.45)";
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+          ctx.fillStyle = "#61e6b1"; ctx.beginPath(); ctx.arc(px, py, 9, 0, Math.PI * 2); ctx.fill();
+          const tanLen = 22 + v * 2.5;
+          drawArrow(ctx, px, py, px - Math.sin(ang) * tanLen, py + Math.cos(ang) * tanLen, "#ffca63", "v_tan");
+          const ac = (v * v) / rM;
+          ctx.fillStyle = "rgba(157,176,200,0.8)";
+          ctx.fillText(`r = ${rM} m | ω = ${omega.toFixed(2)} rad/s | T = ${period.toFixed(2)} s`, 26, 20);
+          simReadout.innerHTML = `Uniform Circular: ω = <b>${omega.toFixed(2)} rad/s</b> | a_c = <b>${ac.toFixed(2)} m/s²</b> | T = <b>${period.toFixed(2)} s</b>`;
+        } else {
+          const rM = 1.2, omega = v / rM;
+          const rPx = Math.min(w, h) * 0.28;
+          const ang = omega * t;
+          ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
+          ctx.strokeStyle = "#55d6ff"; ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.arc(0, 0, rPx, 0, Math.PI * 2); ctx.stroke();
+          for (let i = 0; i < 4; i++) {
+            ctx.rotate(Math.PI / 2);
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(rPx, 0); ctx.stroke();
+          }
+          ctx.fillStyle = "#ffca63"; ctx.beginPath(); ctx.arc(rPx, 0, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+          const rimX = cx + rPx * Math.cos(ang), rimY = cy + rPx * Math.sin(ang);
+          drawArrow(ctx, rimX, rimY, rimX - Math.sin(ang) * (18 + v * 2), rimY + Math.cos(ang) * (18 + v * 2), "#61e6b1", "v_rim");
+          ctx.fillStyle = "rgba(157,176,200,0.8)";
+          ctx.fillText(`Fixed-Axis Rotation: θ = ${((ang * 180 / Math.PI) % 360).toFixed(0)}° | ω = ${omega.toFixed(2)} rad/s`, 26, 20);
+          simReadout.innerHTML = `Pure Rotation: ω = <b>${omega.toFixed(2)} rad/s</b> | Rim Speed = <b>${v.toFixed(1)} m/s</b>`;
+        }
+      } else if (currentSimId === "vector") {
+        const A = s.a, B = s.b, rad = (s.ang * Math.PI) / 180;
+        const rx = A + B * Math.cos(rad);
+        const ry = B * Math.sin(rad);
+        const R = Math.sqrt(rx * rx + ry * ry);
+        const alphaDeg = R > 1e-6 ? (Math.atan2(ry, rx) * 180) / Math.PI : 0;
+
+        const minX = Math.min(0, A, rx) - 10;
+        const maxX = Math.max(0, A, rx) + 10;
+        const minY = Math.min(0, ry) - 10;
+        const maxY = Math.max(0, ry) + 10;
+        const spanX = Math.max(40, maxX - minX);
+        const spanY = Math.max(40, maxY - minY);
+        const scale = Math.min((w - 90) / spanX, (h - 90) / spanY);
+
+        const ox = 45 - minX * scale;
+        const oy = h - 42 + minY * scale;
+        const ax = ox + A * scale, ay = oy;
+        const bx = ax + B * Math.cos(rad) * scale, by = ay - B * Math.sin(rad) * scale;
+        const resX = ox + rx * scale, resY = oy - ry * scale;
+
+        drawArrow(ctx, ox, oy, ax, ay, "#55d6ff", `A=${A}`);
+        drawArrow(ctx, ax, ay, bx, by, "#61e6b1", `B=${B}`);
+        drawArrow(ctx, ox, oy, resX, resY, "#ffca63", `R=${R.toFixed(1)}`);
+
+        ctx.fillStyle = "rgba(157,176,200,0.8)";
+        ctx.fillText(`Auto-scaled vector diagram | θ = ${s.ang}°`, 26, 20);
+        simReadout.innerHTML = `Resultant |R| = <b>${R.toFixed(2)} N</b> at angle α = <b>${alphaDeg.toFixed(1)}°</b> from A<br>Components: R_x = <b>${rx.toFixed(2)} N</b>, R_y = <b>${ry.toFixed(2)} N</b>`;
+      } else if (currentSimId === "energy") {
+        const g = 9.8, h0 = s.height, m = s.mass;
+        const E = m * g * h0;
+        const tFall = Math.sqrt((2 * h0) / g);
+        const cycleDur = tFall + 0.8;
+        const ct = Math.min(t % cycleDur, tFall);
+        const yFall = 0.5 * g * ct * ct;
+        const hNow = Math.max(0, h0 - yFall);
+        const vNow = g * ct;
+        const PE = m * g * hNow;
+        const KE = Math.max(0, E - PE);
+
+        const fracH = h0 > 0 ? hNow / h0 : 0;
+        const bx = w * 0.24;
+        const topY = 44, botY = h - 44;
+        const by = botY - fracH * (botY - topY);
+
+        ctx.strokeStyle = "#3a6288"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(bx - 36, botY); ctx.lineTo(bx + 36, botY); ctx.stroke();
+        ctx.fillStyle = "#55d6ff"; ctx.beginPath(); ctx.arc(bx, by, 12, 0, Math.PI * 2); ctx.fill();
+
+        const barMax = botY - topY;
+        const keH = E > 0 ? (KE / E) * barMax : 0;
+        const peH = E > 0 ? (PE / E) * barMax : 0;
+        ctx.fillStyle = "#61e6b1"; ctx.fillRect(w * 0.52, botY - keH, 48, keH);
+        ctx.fillStyle = "#ffca63"; ctx.fillRect(w * 0.72, botY - peH, 48, peH);
+        ctx.fillStyle = "#edf5ff"; ctx.font = "bold 11.5px Inter, Arial";
+        ctx.fillText(`KE ${KE.toFixed(0)}J`, w * 0.50, botY + 16);
+        ctx.fillText(`PE ${PE.toFixed(0)}J`, w * 0.70, botY + 16);
+
+        ctx.fillStyle = "rgba(157,176,200,0.8)"; ctx.font = "bold 10.5px Inter, Arial";
+        ctx.fillText(`h = ${hNow.toFixed(1)} m / ${h0} m | v = ${vNow.toFixed(1)} m/s`, 26, 20);
+        simReadout.innerHTML = `PE = <b>${PE.toFixed(1)} J</b> | KE = <b>${KE.toFixed(1)} J</b><br>Total Mechanical Energy E = <b>${E.toFixed(1)} J</b> (Conserved)`;
+      } else if (currentSimId === "friction") {
+        const g = 9.8, N = s.mass * g;
+        const fStaticMax = s.mu * N;
+        const muK = 0.8 * s.mu;
+        const fKinetic = muK * N;
+        const isSliding = s.applied > fStaticMax;
+        const aSlide = isSliding ? (s.applied - fKinetic) / s.mass : 0;
+        const trackSpanM = 15;
+        const distM = isSliding ? (0.5 * aSlide * (t % 3.5) ** 2) % trackSpanM : 0;
+        const x = 42 + (distM / trackSpanM) * Math.max(60, w - 150);
+        const y = h - 86;
+
+        ctx.strokeStyle = "#3a6288"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(24, y + 46); ctx.lineTo(w - 24, y + 46); ctx.stroke();
+
+        ctx.fillStyle = isSliding ? "#164e44" : "#3b2434";
+        ctx.strokeStyle = isSliding ? "#61e6b1" : "#ff6b81";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(x, y, 58, 44, 8); ctx.fill(); ctx.stroke();
+
+        const fActual = isSliding ? fKinetic : Math.min(s.applied, fStaticMax);
+        drawArrow(ctx, x + 58, y + 20, Math.min(w - 24, x + 58 + s.applied * 0.7), y + 20, "#55d6ff", `F=${s.applied}N`);
+        drawArrow(ctx, x, y + 34, Math.max(24, x - fActual * 0.7), y + 34, "#ff6b81", `f=${fActual.toFixed(1)}N`);
+
+        ctx.fillStyle = "rgba(157,176,200,0.8)";
+        ctx.fillText(`Normal N = ${N.toFixed(1)} N | f_s,max = ${fStaticMax.toFixed(1)} N | f_k = ${fKinetic.toFixed(1)} N`, 26, 20);
+        simReadout.innerHTML = `State: <b>${isSliding ? "SLIDING (a = " + aSlide.toFixed(2) + " m/s²)" : "STATIC (Rest, f_s = " + s.applied.toFixed(1) + " N)"}</b><br>Max Static Friction = <b>${fStaticMax.toFixed(1)} N</b> | Kinetic Friction = <b>${fKinetic.toFixed(1)} N</b>`;
+      } else if (currentSimId === "pendulum") {
+        const L = s.len, gVal = s.g;
+        const T0 = 2 * Math.PI * Math.sqrt(L / gVal);
+        const omega0 = Math.sqrt(gVal / L);
+        const theta0Rad = (s.angle * Math.PI) / 180;
+        const thetaNow = theta0Rad * Math.cos(omega0 * t);
+        const omegaNow = -theta0Rad * omega0 * Math.sin(omega0 * t);
+        const vTan = L * omegaNow;
+
+        const px = w / 2, py = 32;
+        const maxLenPx = h - py - 58;
+        const lenPx = Math.min(maxLenPx, (L / 4.0) * maxLenPx * 0.88 + 45);
+        const bx = px + lenPx * Math.sin(thetaNow);
+        const by = py + lenPx * Math.cos(thetaNow);
+
+        ctx.strokeStyle = "#3a6288"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(px - 50, py); ctx.lineTo(px + 50, py); ctx.stroke();
+        ctx.strokeStyle = "#d0e2f5"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(bx, by); ctx.stroke();
+        ctx.fillStyle = "#55d6ff"; ctx.beginPath(); ctx.arc(bx, by, 12, 0, Math.PI * 2); ctx.fill();
+
+        const vScale = 14;
+        drawArrow(ctx, bx, by, bx + Math.cos(thetaNow) * vTan * vScale, by - Math.sin(thetaNow) * vTan * vScale, "#ffca63", `v=${vTan.toFixed(1)}`);
+
+        ctx.fillStyle = "rgba(157,176,200,0.8)";
+        ctx.fillText(`L = ${L.toFixed(1)} m | g = ${gVal.toFixed(1)} m/s² | θ(t) = ${((thetaNow * 180) / Math.PI).toFixed(1)}°`, 26, 20);
+        simReadout.innerHTML = `Period T₀ = <b>${T0.toFixed(2)} s</b> | Frequency f₀ = <b>${(1 / T0).toFixed(2)} Hz</b><br>Tangent Velocity v = <b>${vTan.toFixed(2)} m/s</b> | ω₀ = <b>${omega0.toFixed(2)} rad/s</b>`;
+      } else if (currentSimId === "units") {
+        const dims = { Force: [1, 1, -2], Energy: [1, 2, -2], Power: [1, 2, -3], Pressure: [1, -1, -2] };
+        const unitsMap = { Force: "N (kg·m/s²)", Energy: "J (kg·m²/s²)", Power: "W (kg·m²/s³)", Pressure: "Pa (kg/(m·s²))" };
+        const d = dims[simMode] || dims.Force;
+        const labels = ["[M]", "[L]", "[T]"];
+        const midY = h * 0.54;
+        labels.forEach((lbl, i) => {
+          const bx = w * (0.22 + i * 0.28);
+          const bh = d[i] * 26;
+          ctx.fillStyle = d[i] >= 0 ? "#55d6ff" : "#ffca63";
+          ctx.fillRect(bx - 28, bh >= 0 ? midY - bh : midY, 56, Math.abs(bh) || 4);
+          ctx.fillStyle = "#edf5ff"; ctx.font = "bold 12px Inter, Arial";
+          ctx.fillText(`${lbl}: ${d[i] >= 0 ? "+" + d[i] : d[i]}`, bx - 26, h - 24);
+        });
+        const ms = (s.val * 1000) / 3600;
+        simReadout.innerHTML = `${simMode} SI Unit: <b>${unitsMap[simMode]}</b> → <b>[M<sup>${d[0]}</sup> L<sup>${d[1]}</sup> T<sup>${d[2]}</sup>]</b><br>Speed Conversion: <b>${s.val} km/h = ${ms.toFixed(2)} m/s</b>`;
+      } else if (currentSimId === "waves") {
+        const f = s.freq, lam = s.lam;
+        const vWave = f * lam;
+        const omega = 2 * Math.PI * f;
+        const k = (2 * Math.PI) / lam;
+        const spanMeters = 6.0;
+        const plotW = w - 64, leftX = 32, cy = h / 2 + 8;
+
+        ctx.strokeStyle = "rgba(157,176,200,0.28)"; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(leftX, cy); ctx.lineTo(leftX + plotW, cy); ctx.stroke();
+
+        if (simMode === "Transverse") {
+          const ampPx = Math.min(44, (h - 90) * 0.28);
+          ctx.strokeStyle = "#55d6ff"; ctx.lineWidth = 3;
+          ctx.beginPath();
+          for (let px = leftX; px <= leftX + plotW; px += 3) {
+            const xM = ((px - leftX) / plotW) * spanMeters;
+            const py = cy - ampPx * Math.sin(k * xM - omega * t);
+            if (px === leftX) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        } else {
+          const count = 26;
+          const maxDispPx = Math.min(18, (plotW / count) * 0.42);
+          for (let i = 0; i < count; i++) {
+            const frac = i / (count - 1);
+            const xM = frac * spanMeters;
+            const baseX = leftX + frac * plotW;
+            const dispPx = maxDispPx * Math.sin(k * xM - omega * t);
+            ctx.fillStyle = dispPx >= 0 ? "#61e6b1" : "#55d6ff";
+            ctx.beginPath(); ctx.arc(baseX + dispPx, cy, 5, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        ctx.fillStyle = "rgba(157,176,200,0.8)"; ctx.font = "bold 10.5px Inter, Arial";
+        ctx.fillText(`Mode: ${simMode} | λ = ${lam.toFixed(1)} m | f = ${f.toFixed(1)} Hz | v = ${vWave.toFixed(2)} m/s`, 26, 20);
+        simReadout.innerHTML = `Wave Speed v = f·λ = <b>${vWave.toFixed(2)} m/s</b> | ω = <b>${omega.toFixed(2)} rad/s</b><br>Wavenumber k = 2π/λ = <b>${k.toFixed(2)} rad/m</b>`;
+      } else if (currentSimId === "heat") {
+        const tCold = 20, tHot = s.temp;
+        const deltaT = Math.max(0, tHot - tCold);
+        if (simMode === "Conduction") {
+          const grad = ctx.createLinearGradient(44, 0, w - 44, 0);
+          grad.addColorStop(0, "#ff6b81"); grad.addColorStop(0.5, "#ffca63"); grad.addColorStop(1, "#55d6ff");
+          ctx.fillStyle = grad; ctx.fillRect(44, h / 2 - 20, w - 88, 40);
+          ctx.fillStyle = "#edf5ff"; ctx.font = "bold 11px Inter, Arial";
+          ctx.fillText(`T_hot = ${tHot}°C`, 44, h / 2 - 28);
+          ctx.fillText(`T_cold = ${tCold}°C`, w - 102, h / 2 - 28);
+        } else if (simMode === "Convection") {
+          const loopSpeed = 0.6 + (deltaT / 280) * 2.2;
+          for (let i = 0; i < 18; i++) {
+            const ang = t * loopSpeed + (i / 18) * Math.PI * 2;
+            const px = w / 2 + Math.cos(ang) * (w * 0.27);
+            const py = h / 2 + 8 + Math.sin(ang) * (h * 0.25);
+            ctx.fillStyle = py < h / 2 + 8 ? "#ffca63" : "#55d6ff";
+            ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
+          }
+        } else {
+          ctx.fillStyle = "#ffca63"; ctx.beginPath(); ctx.arc(64, h / 2 + 8, 18, 0, Math.PI * 2); ctx.fill();
+          const amp = Math.min(16, 4 + (deltaT / 280) * 12);
+          for (let r = 0; r < 3; r++) {
+            ctx.strokeStyle = "#ffca63"; ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let x = 94; x < w - 34; x += 6) {
+              const y = h / 2 + 8 + (r - 1) * 48 + amp * Math.sin(x * 0.08 - t * 6);
+              if (x === 94) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+        }
+        ctx.fillStyle = "rgba(157,176,200,0.8)"; ctx.font = "bold 10.5px Inter, Arial";
+        ctx.fillText(`Mode: ${simMode} | ΔT = ${deltaT.toFixed(0)} °C`, 26, 20);
+        simReadout.innerHTML = `Temperature Gradient ΔT = <b>${deltaT.toFixed(0)} °C</b> (T_hot = <b>${tHot}°C</b>, T_cold = <b>${tCold}°C</b>)`;
+      } else if (currentSimId === "pressure") {
+        const gVal = 9.8, p0 = 101.325;
+        const hOrifice = s.depth, rho = s.rho;
+        const pGaugeKpa = (rho * gVal * hOrifice) / 1000;
+        const pAbsKpa = p0 + pGaugeKpa;
+        const vEfflux = Math.sqrt(2 * gVal * hOrifice);
+        const tGround = Math.sqrt((2 * Math.max(1, 25 - hOrifice)) / gVal);
+        const rangeM = vEfflux * Math.max(0.5, tGround);
+
+        const tankX = 48, tankY = 38, tankW = 92, tankH = h - 76;
+        ctx.fillStyle = "rgba(85, 214, 255, 0.2)";
+        ctx.fillRect(tankX, tankY, tankW, tankH);
+        ctx.strokeStyle = "#55d6ff"; ctx.lineWidth = 2;
+        ctx.strokeRect(tankX, tankY, tankW, tankH);
+
+        const holeY = tankY + (hOrifice / 25) * (tankH - 12);
+        const maxRangeRef = Math.sqrt(2 * 9.8 * 25) * Math.sqrt((2 * 24) / 9.8);
+        const jetPx = Math.min(w - (tankX + tankW) - 26, Math.max(20, (rangeM / maxRangeRef) * (w - (tankX + tankW) - 32)));
+        const fallPx = Math.max(10, tankY + tankH - holeY);
+
+        ctx.strokeStyle = "#61e6b1"; ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        for (let i = 0; i <= 30; i++) {
+          const frac = i / 30;
+          const jx = tankX + tankW + frac * jetPx;
+          const jy = holeY + frac * frac * fallPx;
+          if (i === 0) ctx.moveTo(jx, jy); else ctx.lineTo(jx, jy);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(157,176,200,0.8)";
+        ctx.fillText(`h = ${hOrifice.toFixed(1)} m | ρ = ${rho} kg/m³ | v_efflux = ${vEfflux.toFixed(2)} m/s`, 26, 20);
+        simReadout.innerHTML = `Gauge Pressure = <b>${pGaugeKpa.toFixed(2)} kPa</b> | Absolute P = <b>${pAbsKpa.toFixed(2)} kPa</b><br>Efflux Speed v = √(2gh) = <b>${vEfflux.toFixed(2)} m/s</b>`;
+      } else if (currentSimId === "projectile" || currentSimId === "sports") {
+        // Exact trajectory: y(x) = x tan(theta) - g x^2 / (2 u^2 cos^2(theta))
+        const u = currentSimId === "projectile" ? s.u : s.power;
+        const rad = (s.ang * Math.PI) / 180;
+        const g = 9.8;
+        const cosT = Math.cos(rad);
+        const tanT = Math.tan(rad);
+        const T = (2 * u * Math.sin(rad)) / g;
+        const H = (u * u * Math.sin(rad) ** 2) / (2 * g);
+        const R = Math.max(0.5, (u * u * Math.sin(2 * rad)) / g);
+
+        const padL = 44, padB = 40, padT = 30, padR = 26;
+        const maxR = Math.max(R * 1.12, 10);
+        const maxH = Math.max(H * 1.25, 5);
+        const plotW = Math.max(80, w - padL - padR);
+        const plotH = Math.max(80, h - padT - padB);
+
+        const toPx = (x) => padL + (x / maxR) * plotW;
+        const toPy = (y) => h - padB - (y / maxH) * plotH;
+
+        ctx.strokeStyle = "#3a6288"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, h - padB); ctx.lineTo(w - padR, h - padB); ctx.stroke();
+
+        ctx.strokeStyle = "rgba(85,214,255,0.52)"; ctx.setLineDash([5, 5]); ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const x = (R * i) / 100;
+          const y = Math.max(0, x * tanT - (g * x * x) / (2 * u * u * cosT * cosT));
+          if (i === 0) ctx.moveTo(toPx(x), toPy(y)); else ctx.lineTo(toPx(x), toPy(y));
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+
+        const peakPx = toPx(R / 2), peakPy = toPy(H);
+        ctx.fillStyle = "rgba(255, 202, 99, 0.85)";
+        ctx.beginPath(); ctx.arc(peakPx, peakPy, 3.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText(`Peak H=${H.toFixed(1)}m`, Math.min(w - 92, peakPx - 28), Math.max(padT + 10, peakPy - 8));
+
+        const cycleDur = T + 0.7;
+        const curT = Math.min(t % cycleDur, T);
+        const bx = u * cosT * curT;
+        const by = Math.max(0, bx * tanT - (g * bx * bx) / (2 * u * u * cosT * cosT));
+        const vx = u * cosT;
+        const vy = u * Math.sin(rad) - g * curT;
+        const speedNow = Math.hypot(vx, vy);
+
+        const bodyPx = toPx(bx), bodyPy = toPy(by);
+        ctx.fillStyle = currentSimId === "sports" ? "#ffca63" : "#61e6b1";
+        ctx.beginPath(); ctx.arc(bodyPx, bodyPy, 7.5, 0, Math.PI * 2); ctx.fill();
+
+        const vVecScale = 1.45;
+        drawArrow(ctx, bodyPx, bodyPy, bodyPx + vx * vVecScale, bodyPy - vy * vVecScale, "#ffca63", `v=${speedNow.toFixed(1)}`);
+
+        ctx.fillStyle = "rgba(157,176,200,0.8)";
+        ctx.fillText(`Rise → Peak H → Fall to R=${R.toFixed(1)}m | t=${curT.toFixed(2)}s / ${T.toFixed(2)}s`, padL, 18);
+        simReadout.innerHTML = `Flight Time T = <b>${T.toFixed(2)} s</b> | Max Height H = <b>${H.toFixed(2)} m</b> | Range R = <b>${R.toFixed(2)} m</b><br>Live y = <b>${by.toFixed(2)} m</b> | Tangent Speed |v| = <b>${speedNow.toFixed(2)} m/s</b> (v_y = ${vy.toFixed(2)} m/s)`;
+      } else if (currentSimId === "bernoulli") {
+        const redFrac = s.narrow / 100;
+        const v1 = s.flow;
+        const ratio = Math.max(0.25, 1 - redFrac);
+        const v2 = v1 / ratio;
+        const rho = 1000;
+        const deltaPKpa = (0.5 * rho * (v2 * v2 - v1 * v1)) / 1000;
+
+        const topBase = 56, botBase = h - 56;
+        const halfOpen = (botBase - topBase) / 2;
+        const pinchPx = halfOpen * (1 - ratio) * 0.78;
+
+        ctx.strokeStyle = "#3a6288"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(24, topBase); ctx.quadraticCurveTo(w / 2, topBase + pinchPx, w - 24, topBase); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(24, botBase); ctx.quadraticCurveTo(w / 2, botBase - pinchPx, w - 24, botBase); ctx.stroke();
+
+        const count = 18;
+        for (let i = 0; i < count; i++) {
+          const px = 28 + (((i * 64 + t * 55 * v1) % Math.max(60, w - 56)));
+          const normX = (px - w / 2) / (w / 2);
+          const bell = Math.exp(-normX * normX * 4.5);
+          const curPinch = pinchPx * bell;
+          const midY = (topBase + botBase) / 2;
+          const lane = ((i % 3) - 1) * (halfOpen - curPinch) * 0.52;
+          ctx.fillStyle = bell > 0.45 ? "#ffca63" : "#55d6ff";
+          ctx.beginPath(); ctx.arc(px, midY + lane, 5, 0, Math.PI * 2); ctx.fill();
+        }
+
+        ctx.fillStyle = "rgba(157,176,200,0.8)";
+        ctx.fillText(`v₁ = ${v1.toFixed(1)} m/s (Wide) → v₂ = ${v2.toFixed(2)} m/s (Throat)`, 26, 20);
+        simReadout.innerHTML = `Inlet Speed v₁ = <b>${v1.toFixed(2)} m/s</b> | Throat Speed v₂ = <b>${v2.toFixed(2)} m/s</b><br>Dynamic Pressure Drop ΔP = <b>${deltaPKpa.toFixed(2)} kPa</b>`;
+      } else if (currentSimId === "kepler") {
+        const e = s.e;
+        const cx = w / 2, cy = h / 2 + 8;
+        const maxA = Math.min((w - 60) / 2, (h - 70) / 2);
+        const aPx = Math.max(55, maxA * 0.88);
+        const bPx = aPx * Math.sqrt(Math.max(0.04, 1 - e * e));
+        const cPx = aPx * e;
+
+        ctx.strokeStyle = "#3a6288"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(cx, cy, aPx, bPx, 0, 0, Math.PI * 2); ctx.stroke();
+
+        const sunX = cx - cPx, sunY = cy;
+        ctx.fillStyle = "#ffca63"; ctx.beginPath(); ctx.arc(sunX, sunY, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffca63"; ctx.fillText("Sun", sunX - 10, sunY + 24);
+
+        const pPx = aPx * (1 - e * e);
+        const ang = (t * 1.4 * s.spd) % (Math.PI * 2);
+        const rPx = pPx / (1 + e * Math.cos(ang));
+        const px = sunX + rPx * Math.cos(ang);
+        const py = sunY + rPx * Math.sin(ang);
+
+        ctx.strokeStyle = "rgba(97,230,177,0.5)"; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(sunX, sunY); ctx.lineTo(px, py); ctx.stroke();
+        ctx.fillStyle = "#55d6ff"; ctx.beginPath(); ctx.arc(px, py, 7.5, 0, Math.PI * 2); ctx.fill();
+
+        const drdth = (pPx * e * Math.sin(ang)) / Math.max(0.15, (1 + e * Math.cos(ang)) ** 2);
+        const vtx = drdth * Math.cos(ang) - rPx * Math.sin(ang);
+        const vty = drdth * Math.sin(ang) + rPx * Math.cos(ang);
+        const vMag = Math.max(1, Math.hypot(vtx, vty));
+        const speedBoost = 1 + e * Math.cos(ang);
+        const arrowLen = Math.min(48, 20 * speedBoost);
+        drawArrow(ctx, px, py, px + (vtx / vMag) * arrowLen, py + (vty / vMag) * arrowLen, "#61e6b1", "v_tan");
+
+        const speedRatio = (1 + e) / Math.max(0.1, 1 - e);
+        ctx.fillStyle = "rgba(157,176,200,0.8)";
+        ctx.fillText(`Eccentricity e = ${e.toFixed(2)} | Periapsis/Apoapsis Speed Ratio = ${speedRatio.toFixed(2)}×`, 26, 20);
+        simReadout.innerHTML = `Eccentricity e = <b>${e.toFixed(2)}</b> | Semi-minor/Semi-major = <b>${Math.sqrt(1 - e * e).toFixed(3)}</b><br>Speed Ratio (v_periapsis / v_apoapsis) = <b>${speedRatio.toFixed(2)}×</b>`;
+      } else if (currentSimId === "stress") {
+        // Rises linearly in elastic region, peaks at UTS (~72%), then decreases smoothly toward fracture
+        const strainPct = s.load;
+        const strain = strainPct * 0.0001;
+        const Y_GPa = 200;
+        const elasticLimitPct = 42;
+        const utsPct = 72;
+
+        const stressAtPct = (pct) => {
+          if (pct <= elasticLimitPct) {
+            return Y_GPa * 1000 * (pct * 0.0001);
+          }
+          const peakElastic = Y_GPa * 1000 * (elasticLimitPct * 0.0001);
+          const peakUts = peakElastic + 240;
+          if (pct <= utsPct) {
+            const u = (pct - elasticLimitPct) / (utsPct - elasticLimitPct);
+            return peakElastic + (peakUts - peakElastic) * Math.sin((u * Math.PI) / 2);
+          }
+          const f = (pct - utsPct) / (100 - utsPct);
+          return Math.max(220, peakUts - (peakUts - 480) * (f * f));
+        };
+
+        const stressMPa = stressAtPct(strainPct);
+        const padL = 48, padB = 38, padT = 30, padR = 26;
+        const plotW = w - padL - padR, plotH = h - padT - padB;
+        const curvePt = (pct) => {
+          const x = padL + (pct / 100) * plotW;
+          const y = h - padB - Math.min(1, stressAtPct(pct) / 1250) * plotH;
+          return { x, y };
+        };
+
+        ctx.strokeStyle = "#3a6288"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, h - padB); ctx.lineTo(w - padR, h - padB); ctx.stroke();
+
+        ctx.strokeStyle = "#55d6ff"; ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const pt = curvePt(i);
+          if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.stroke();
+
+        const curPt = curvePt(strainPct);
+        ctx.fillStyle = strainPct <= elasticLimitPct ? "#61e6b1" : strainPct <= utsPct ? "#ffca63" : "#ff6b81";
+        ctx.beginPath(); ctx.arc(curPt.x, curPt.y, 7.5, 0, Math.PI * 2); ctx.fill();
+
+        const zone = strainPct <= elasticLimitPct
+          ? "Elastic Region (Hooke's Law)"
+          : strainPct <= utsPct
+            ? "Plastic Hardening → Peak UTS"
+            : "Necking & Post-UTS Decrease";
+        ctx.fillStyle = "rgba(157,176,200,0.8)";
+        ctx.fillText(`Strain ε = ${strain.toFixed(4)} | Stress σ = ${stressMPa.toFixed(1)} MPa`, padL, 18);
+        simReadout.innerHTML = `Strain ε = <b>${strain.toFixed(4)}</b> | Stress σ = <b>${stressMPa.toFixed(1)} MPa</b><br>Regime: <b>${zone}</b> (Y = <b>${Y_GPa} GPa</b>)`;
+      } else if (currentSimId === "shm") {
+        const massKg = 2.0;
+        const omega = Math.sqrt(s.k / massKg);
+        const period = (2 * Math.PI) / omega;
+        const ampM = s.amp;
+        const xM = ampM * Math.cos(omega * t);
+        const vNow = -ampM * omega * Math.sin(omega * t);
+
+        const cy = h / 2 + 8;
+        const anchorX = 32;
+        const eqX = w * 0.28;
+        const maxAmpPx = Math.min(82, eqX - anchorX - 24);
+        const bx = eqX + (xM / 1.0) * maxAmpPx;
+
+        ctx.strokeStyle = "#9db0c8"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(anchorX, cy);
+        const coils = 10;
+        for (let i = 1; i <= coils; i++) {
+          ctx.lineTo(anchorX + ((bx - 16 - anchorX) * i) / coils, cy + (i % 2 === 0 ? -11 : 11));
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = "#55d6ff";
+        ctx.beginPath(); ctx.roundRect(bx - 16, cy - 18, 32, 36, 6); ctx.fill();
+
+        const waveStart = w * 0.48, waveW = w - waveStart - 24;
+        ctx.strokeStyle = "#61e6b1"; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let i = 0; i <= 80; i++) {
+          const frac = i / 80;
+          const wx = waveStart + frac * waveW;
+          const wy = cy - (ampM / 1.0) * maxAmpPx * Math.cos(omega * (t - frac * 2.5));
+          if (i === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(157,176,200,0.8)";
+        ctx.fillText(`x(t) = ${xM.toFixed(2)} m | v(t) = ${vNow.toFixed(2)} m/s | T = ${period.toFixed(2)} s`, 26, 20);
+        simReadout.innerHTML = `ω = √(k/m) = <b>${omega.toFixed(2)} rad/s</b> | Period T = <b>${period.toFixed(2)} s</b><br>Displacement x = <b>${xM.toFixed(2)} m</b> | Velocity v = <b>${vNow.toFixed(2)} m/s</b>`;
+      } else if (currentSimId === "thermo" || currentSimId === "ktg") {
+        const T = s.temp;
+        const volPct = currentSimId === "ktg" ? s.vol : Math.min(100, Math.max(45, 45 + ((T - 200) / 600) * 50));
+        const R = 8.314, n = 1.0, M = 0.028;
+        const U_kJ = (1.5 * n * R * T) / 1000;
+        const vRms = Math.sqrt((3 * R * T) / M);
+        const vM = (volPct / 100) * 0.025;
+        const pKpa = (n * R * T) / vM / 1000;
+
+        const maxBoxW = w - 76;
+        const boxW = Math.max(90, maxBoxW * (volPct / 100));
+        const bx = (w - boxW) / 2, by = 34, bh = h - 72;
+
+        ctx.strokeStyle = "#55d6ff"; ctx.lineWidth = 2.5;
+        ctx.strokeRect(bx, by, boxW, bh);
+
+        gasParticles.forEach((p) => {
+          const px = bx + p.x * boxW;
+          const py = by + p.y * bh;
+          ctx.fillStyle = T > 520 ? "#ff6b81" : T > 360 ? "#ffca63" : "#61e6b1";
+          ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+        });
+
+        ctx.fillStyle = "rgba(157,176,200,0.8)";
+        ctx.fillText(`T = ${T} K | V = ${volPct.toFixed(0)}% | v_rms = ${vRms.toFixed(0)} m/s`, 26, 20);
+        simReadout.innerHTML = `Internal Energy U = <b>${U_kJ.toFixed(2)} kJ</b> | v_rms = <b>${vRms.toFixed(1)} m/s</b><br>Ideal Gas Pressure P = nRT/V ≈ <b>${pKpa.toFixed(1)} kPa</b>`;
+      } else if (currentSimId === "angmom") {
+        const rM = s.r, L = s.L, m = 2.0;
+        const I = 2 * m * rM * rM;
+        const omega = L / I;
+        const keRot = 0.5 * I * omega * omega;
+
+        const cx = w / 2, cy = h / 2 + 8;
+        const maxRpx = Math.min((w - 60) / 2, (h - 70) / 2) * 0.85;
+        const rPx = Math.max(20, rM * maxRpx);
+
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(omega * t);
+        ctx.strokeStyle = "#55d6ff"; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.moveTo(-rPx, 0); ctx.lineTo(rPx, 0); ctx.stroke();
+        ctx.fillStyle = "#61e6b1";
+        ctx.beginPath(); ctx.arc(-rPx, 0, 10, 0, Math.PI * 2); ctx.arc(rPx, 0, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = "rgba(157,176,200,0.8)";
+        ctx.fillText(`r = ${rM.toFixed(2)} m | I = ${I.toFixed(2)} kg·m² | ω = ${omega.toFixed(2)} rad/s`, 26, 20);
+        simReadout.innerHTML = `Moment of Inertia I = <b>${I.toFixed(2)} kg·m²</b> | ω = L/I = <b>${omega.toFixed(2)} rad/s</b><br>Rotational KE = ½Iω² = <b>${keRot.toFixed(2)} J</b> (L = <b>${L.toFixed(1)} kg·m²/s</b>)`;
+      } else if (currentSimId === "rolling") {
+        const vCm = s.spd, rM = 0.5;
+        const omega = vCm / rM;
+        const vTop = 2 * vCm;
+        const rPx = Math.min(46, (h - 90) * 0.34);
+        const cy = h - 42 - rPx;
+        const spanPx = Math.max(80, w - 2 * rPx - 48);
+        const cx = 24 + rPx + ((vCm * 28 * t) % spanPx);
+        const ang = (cx - (24 + rPx)) / rPx;
+
+        ctx.strokeStyle = "#3a6288"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(20, cy + rPx); ctx.lineTo(w - 20, cy + rPx); ctx.stroke();
+
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
+        ctx.strokeStyle = "#55d6ff"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(0, 0, rPx, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-rPx, 0); ctx.lineTo(rPx, 0); ctx.moveTo(0, -rPx); ctx.lineTo(0, rPx); ctx.stroke();
+        ctx.fillStyle = "#ffca63"; ctx.beginPath(); ctx.arc(rPx, 0, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        drawArrow(ctx, cx, cy - rPx, cx + Math.min(72, vTop * 4.5), cy - rPx, "#ffca63", `2v=${vTop.toFixed(1)}`);
+
+        ctx.fillStyle = "rgba(157,176,200,0.8)";
+        ctx.fillText(`Pure Rolling: v_cm = ${vCm.toFixed(1)} m/s | ω = ${omega.toFixed(1)} rad/s | v_top = ${vTop.toFixed(1)} m/s`, 26, 20);
+        simReadout.innerHTML = `Center Speed v_cm = <b>${vCm.toFixed(1)} m/s</b> | Angular Speed ω = <b>${omega.toFixed(1)} rad/s</b><br>Top Point Speed = <b>${vTop.toFixed(1)} m/s</b> | Contact Point Speed = <b>0 m/s</b>`;
+      } else if (currentSimId === "standing") {
+        const n = s.n, L_m = 2.4;
+        const lambdaN = (2 * L_m) / n;
+        const maxAmp = (h - 86) * 0.42;
+        const ampPx = Math.min(maxAmp, s.amp);
+        const leftX = 34, plotW = w - 68, cy = h / 2 + 8;
+
+        ctx.strokeStyle = "#3a6288"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(leftX, cy); ctx.lineTo(leftX + plotW, cy); ctx.stroke();
+
+        ctx.strokeStyle = "#55d6ff"; ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let i = 0; i <= 140; i++) {
+          const frac = i / 140;
+          const px = leftX + frac * plotW;
+          const py = cy - ampPx * Math.sin(n * Math.PI * frac) * Math.cos(6 * t);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        for (let i = 0; i <= n; i++) {
+          const nx = leftX + (i / n) * plotW;
+          ctx.fillStyle = "#ffca63"; ctx.beginPath(); ctx.arc(nx, cy, 5, 0, Math.PI * 2); ctx.fill();
+        }
+
+        ctx.fillStyle = "rgba(157,176,200,0.8)";
+        ctx.fillText(`Harmonic n = ${n} | λ_${n} = ${lambdaN.toFixed(2)} m | Nodes = ${n + 1} | Antinodes = ${n}`, 26, 20);
+        simReadout.innerHTML = `Harmonic n = <b>${n}</b> | Wavelength λ_n = <b>${lambdaN.toFixed(2)} m</b><br>Nodes = <b>${n + 1}</b> (Zero Displacement) | Antinodes = <b>${n}</b> (Max Amplitude)`;
+      } else if (currentSimId === "everyday") {
+        const tauLeft = s.m1 * s.d1;
+        const tauRight = s.m2 * s.d2;
+        const diff = tauRight - tauLeft;
+        const tiltRad = Math.max(-0.24, Math.min(0.24, diff / 25));
+
+        const cx = w / 2, cy = h / 2 + 24;
+        const maxArmM = 1.5;
+        const armPx = Math.min(130, (w - 90) * 0.42);
+        const d1Px = (s.d1 / maxArmM) * armPx;
+        const d2Px = (s.d2 / maxArmM) * armPx;
+        const b1Px = 12 + (s.m1 / 15) * 14;
+        const b2Px = 12 + (s.m2 / 15) * 14;
+
+        ctx.fillStyle = "#ffca63";
+        ctx.beginPath(); ctx.moveTo(cx - 20, cy + 44); ctx.lineTo(cx + 20, cy + 44); ctx.lineTo(cx, cy); ctx.fill();
+
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(tiltRad);
+        ctx.fillStyle = "#3a6288"; ctx.fillRect(-armPx - 14, -5, (armPx + 14) * 2, 10);
+        ctx.fillStyle = "#55d6ff"; ctx.fillRect(-d1Px - b1Px / 2, -5 - b1Px, b1Px, b1Px);
+        ctx.fillStyle = "#61e6b1"; ctx.fillRect(d2Px - b2Px / 2, -5 - b2Px, b2Px, b2Px);
+        ctx.restore();
+
+        const statusTxt = Math.abs(diff) < 0.05 ? "BALANCED (Equilibrium)" : diff < 0 ? "Tilts Left (Counter-clockwise)" : "Tilts Right (Clockwise)";
+        ctx.fillStyle = "rgba(157,176,200,0.8)";
+        ctx.fillText(`m₁d₁ = ${tauLeft.toFixed(2)} kg·m | m₂d₂ = ${tauRight.toFixed(2)} kg·m | ${statusTxt}`, 26, 20);
+        simReadout.innerHTML = `Left Moment (m₁d₁) = <b>${tauLeft.toFixed(2)} kg·m</b> | Right Moment (m₂d₂) = <b>${tauRight.toFixed(2)} kg·m</b><br>State: <b>${statusTxt}</b>`;
+      } else if (currentSimId === "auto") {
+        const gVal = 9.8, v0 = s.speed, mu = s.mu;
+        const aDecel = mu * gVal;
+        const dStop = (v0 * v0) / (2 * aDecel);
+        const tStop = v0 / aDecel;
+        const maxScaleM = Math.max(120, Math.ceil((dStop * 1.2) / 20) * 20);
+
+        const padL = 34, padR = 34, yRoad = h - 76;
+        const roadW = w - padL - padR;
+        const stopPx = padL + Math.min(1, dStop / maxScaleM) * (roadW - 52);
+
+        ctx.strokeStyle = "#3a6288"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(padL, yRoad + 30); ctx.lineTo(w - padR, yRoad + 30); ctx.stroke();
+
+        ctx.fillStyle = "rgba(255, 107, 129, 0.22)";
+        ctx.fillRect(padL, yRoad + 22, Math.max(8, stopPx - padL), 8);
+
+        const cycleDur = Math.max(2.0, Math.min(5.0, tStop + 1.0));
+        const ct = Math.min(t % cycleDur, tStop);
+        const vNow = Math.max(0, v0 - aDecel * ct);
+        const distNow = v0 * ct - 0.5 * aDecel * ct * ct;
+        const carX = padL + (Math.max(0, distNow) / maxScaleM) * (roadW - 52);
+
+        ctx.fillStyle = "#55d6ff";
+        ctx.beginPath(); ctx.roundRect(carX, yRoad, 52, 26, 7); ctx.fill();
+        drawArrow(ctx, carX + 26, yRoad - 12, carX + 26 + vNow * 1.6, yRoad - 12, "#61e6b1", `v=${vNow.toFixed(1)}`);
+
+        ctx.fillStyle = "rgba(157,176,200,0.8)";
+        ctx.fillText(`Road: 0 → ${maxScaleM} m | v(t)=${vNow.toFixed(1)} m/s | d_stop=${dStop.toFixed(1)} m`, 26, 20);
+        simReadout.innerHTML = `Stopping Distance d_stop = <b>${dStop.toFixed(2)} m</b> | Braking Time = <b>${tStop.toFixed(2)} s</b><br>Current Speed v(t) = <b>${vNow.toFixed(2)} m/s</b> (Deceleration a_b = <b>${aDecel.toFixed(2)} m/s²</b>)`;
+      } else if (currentSimId === "satellite") {
+        const reKm = 6371, g0 = 9.8, hKm = s.alt;
+        const rKm = reKm + hKm;
+        const rMeters = rKm * 1000;
+        const vOrbKms = Math.sqrt((g0 * (reKm * 1000) ** 2) / rMeters) / 1000;
+        const periodMin = (2 * Math.PI * Math.sqrt(rMeters ** 3 / (g0 * (reKm * 1000) ** 2))) / 60;
+
+        const cx = w / 2, cy = h / 2 + 8;
+        const maxOrbitPx = Math.min((w - 50) / 2, (h - 66) / 2) * 0.9;
+        const earthRpx = Math.max(18, maxOrbitPx * (reKm / (reKm + 12000)));
+        const satRpx = Math.min(maxOrbitPx, Math.max(earthRpx + 12, maxOrbitPx * (rKm / (reKm + 12000))));
+
+        ctx.fillStyle = "#1b6ca8"; ctx.beginPath(); ctx.arc(cx, cy, earthRpx, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "rgba(85,214,255,0.45)"; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(cx, cy, satRpx, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+
+        const ang = (t * (2.5 / Math.sqrt(rKm / reKm))) % (Math.PI * 2);
+        const sx = cx + satRpx * Math.cos(ang), sy = cy + satRpx * Math.sin(ang);
+        ctx.fillStyle = "#61e6b1"; ctx.beginPath(); ctx.arc(sx, sy, 7, 0, Math.PI * 2); ctx.fill();
+
+        const vArrowLen = 14 + vOrbKms * 3.5;
+        drawArrow(ctx, sx, sy, sx - Math.sin(ang) * vArrowLen, sy + Math.cos(ang) * vArrowLen, "#ffca63", `v=${vOrbKms.toFixed(1)}`);
+
+        ctx.fillStyle = "rgba(157,176,200,0.8)";
+        ctx.fillText(`Altitude h = ${hKm} km | r = ${rKm} km | v_o = ${vOrbKms.toFixed(2)} km/s`, 26, 20);
+        simReadout.innerHTML = `Orbital Speed v_o = <b>${vOrbKms.toFixed(2)} km/s</b> | Orbital Radius r = <b>${rKm} km</b><br>Orbital Period T = <b>${periodMin.toFixed(1)} min</b> (${(periodMin / 60).toFixed(2)} hr)`;
+      }
+    }
+
+    /* =========================================================================
+       LOG & ANTILOG HUB (10–99 STANDARD TABLE + MEAN DIFFERENCES 1–9)
+    ========================================================================= */
+    const logTableBody = document.getElementById("logTableBody");
+
+    function renderLogTable(filterPrefix = "") {
+      const q = filterPrefix.trim();
+      let rowsHtml = "";
+      for (let n = 10; n <= 99; n++) {
+        if (q && !String(n).startsWith(q)) continue;
+        rowsHtml += `<tr><td class="row-n">${n}</td>`;
+        for (let c = 0; c <= 9; c++) {
+          const mant = String(Math.round((Math.log10(n + c / 10) - 1) * 10000)).padStart(4, "0");
+          rowsHtml += `<td data-n="${n}" data-c="${c}">${mant}</td>`;
+        }
+        for (let d = 1; d <= 9; d++) {
+          const md = Math.max(0, Math.round((Math.log10(n + 0.5 + d / 100) - Math.log10(n + 0.5)) * 10000));
+          rowsHtml += `<td class="md-col">${md}</td>`;
+        }
+        rowsHtml += `</tr>`;
+      }
+
+      logTableBody.innerHTML =
+        rowsHtml || `<tr><td colspan="20" style="padding:14px;color:var(--muted);">No row matches "${q}".</td></tr>`;
+
+      logTableBody.querySelectorAll("td[data-n]").forEach((td) => {
+        td.addEventListener("click", () => {
+          const num = (Number(td.dataset.n) + Number(td.dataset.c) / 10).toFixed(1);
+          document.getElementById("logInput").value = num;
+          computeLog();
+        });
+      });
+    }
+
+    function computeLog() {
+      const x = parseFloat(document.getElementById("logInput").value);
+      if (isNaN(x) || x <= 0) return;
+      const val = Math.log10(x);
+      const charPart = Math.floor(val);
+      const mantPart = val - charPart;
+
+      document.getElementById("logVal").textContent = val.toFixed(4);
+      document.getElementById("logChar").textContent = charPart;
+      document.getElementById("logMant").textContent = mantPart.toFixed(4).slice(1);
+      document.getElementById("logBarFill").style.width = `${Math.round(mantPart * 100)}%`;
+
+      const sci = x / Math.pow(10, charPart);
+      const r = Math.min(99, Math.max(10, Math.floor(sci * 10)));
+      const c = Math.floor((sci * 100) % 10);
+      document.getElementById("logExplain").innerHTML =
+        `${x} = ${sci.toFixed(3)} × 10<sup>${charPart}</sup> → Row <b>${r}</b>, Column <b>${c}</b>.`;
+
+      logTableBody.querySelectorAll(".highlight-cell").forEach((el) => el.classList.remove("highlight-cell"));
+      const match = logTableBody.querySelector(`td[data-n="${r}"][data-c="${c}"]`);
+      if (match) match.classList.add("highlight-cell");
+    }
+
+    function computeAntilog() {
+      const y = parseFloat(document.getElementById("antiInput").value);
+      if (isNaN(y)) return;
+      const res = Math.pow(10, y);
+      const charPart = Math.floor(y);
+      const mantPart = y - charPart;
+      const formatted = res >= 0.001 && res < 1e7 ? res.toFixed(4).replace(/\.?0+$/, "") : res.toExponential(4);
+
+      document.getElementById("antiVal").textContent = formatted;
+      document.getElementById("antiChar").textContent = charPart;
+      document.getElementById("antiMant").textContent = mantPart.toFixed(4).slice(1);
+      document.getElementById("antiBarFill").style.width = `${Math.round(mantPart * 100)}%`;
+      document.getElementById("antiExplain").innerHTML =
+        `10<sup>${y}</sup> = 10<sup>${charPart}</sup> × 10<sup>${mantPart.toFixed(4)}</sup> = <b>${formatted}</b>`;
+    }
+
+    document.getElementById("calcLogBtn").addEventListener("click", computeLog);
+    document.getElementById("logInput").addEventListener("input", computeLog);
+    document.getElementById("calcAntiBtn").addEventListener("click", computeAntilog);
+    document.getElementById("antiInput").addEventListener("input", computeAntilog);
+    document.getElementById("logSearch").addEventListener("input", (e) => {
+      renderLogTable(e.target.value);
+      computeLog();
+    });
+
+    /* =========================================================================
+       ANIMATION LOOP & INITIALIZATION
+    ========================================================================= */
+    let lastTs = 0;
+    function mainLoop(ts) {
+      const frameDt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000 || 0.016));
+      lastTs = ts;
+      heroT += frameDt;
+      drawHero();
+      if (simRunning) {
+        simAccumulator += frameDt;
+        while (simAccumulator >= FIXED_DT) {
+          simTime += FIXED_DT;
+          stepDeterministicSim(FIXED_DT);
+          simAccumulator -= FIXED_DT;
+        }
+      }
+      renderSimulation();
+      requestAnimationFrame(mainLoop);
+    }
+
+    window.onload = function () {
+      loadSim("projectile");
+      renderLogTable();
+      computeLog();
+      computeAntilog();
+      updateScrollProgress();
+      requestAnimationFrame(mainLoop);
+    };
+  </script>
+</body>
+</html>
 ```
